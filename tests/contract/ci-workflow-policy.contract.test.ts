@@ -575,13 +575,9 @@ describe("CI workflow policy", () => {
     expect(containerImageJob).toContain("ghcr.io/${{ github.repository }}");
     expect(containerImageJob).toContain("packages: write");
     expect(containerImageJob).toContain("id-token: write");
-    expect(containerImageJob).toContain(
-      'docker run --rm --privileged "${BINFMT_IMAGE}" --install all',
-    );
-    expect(containerImageJob).toContain(
-      "docker buildx create --use --name builder --driver docker-container",
-    );
-    expect(containerImageJob).toContain("name: Install pinned cosign");
+    expect(containerImageJob).toContain("docker/setup-qemu-action");
+    expect(containerImageJob).toContain("docker/setup-buildx-action");
+    expect(containerImageJob).toContain("sigstore/cosign-installer");
     expect(containerImageJob).toContain("node scripts/smoke-container-image.mjs");
     expect(containerImageJob).toContain("node scripts/publish-container-image.mjs");
     expect(githubReleaseJob).toContain("needs: [prepare, publish, container-image]");
