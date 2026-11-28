@@ -254,6 +254,10 @@ describe("deployment documentation policy", () => {
     expect(workerBundleCheck).toContain("WORKER_SMOKE_PROBE_TIMEOUT_MS");
     expect(workerBundleCheck).toContain("AbortController");
     expect(workerBundleCheck).toContain("signal: probeController.signal");
+    // Sourcemap and metafile paths are relative to the dry-run workspace, so a
+    // TMPDIR workspace makes the emitted-bytes budget depend on the checkout path.
+    expect(workerBundleCheck).toContain('path.join(root, "node_modules", ".cache")');
+    expect(workerBundleCheck).not.toContain('os.tmpdir(), "b2-mcp-worker-dry-run-"');
 
     const files = collectLocalImportGraph(root, ["deploy/cloudflare-worker/worker.ts"]);
     const bytes = [...files].reduce((sum, file) => sum + statSync(file).size, 0);
