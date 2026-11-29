@@ -48,6 +48,38 @@ describe("control-band detector", () => {
     });
   });
 
+  describe("drift: 8 readings in a row above the mean", () => {
+    // Baseline of 3 x 0.4, 6 x 0 and 7 x 0.15 (any order): mean 2.25 / 16 = 0.140625,
+    // sample stdev ~0.146, so 1 sigma sits near 0.287. A 0.15 reading is above the mean
+    // but inside 1 sigma, so no other rule can fire on it.
+    const rise = [0.4, 0.4, 0.4, 0, 0, 0, 0, 0, 0, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15];
+    // Same multiset with one 0 moved into the tail, so mean and sigma are unchanged.
+    const dip = [0.4, 0.4, 0.4, 0, 0, 0, 0, 0, 0.15, 0.15, 0.15, 0, 0.15, 0.15, 0.15, 0.15];
+    const edge = [0.4, 0.4, 0.4, 0, 0, 0, 0, 0, 0.15, 0, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15];
+
+    it("flags eight consecutive readings above the mean that stay within 1 sigma", async () => {
+      const { tier } = await load();
+      // The last 8 readings (7 from the baseline plus the newest) are all 0.15 > 0.1406.
+      expect(tier([...rise, 0.15])).toMatchObject({
+        tier: "2sigma",
+        rule: "drift: 8 readings in a row above the mean",
+        mean: 0.1406,
+      });
+    });
+
+    it("does not flag seven in a row when the eighth-from-last is below the mean", async () => {
+      const { tier } = await load();
+      // Last 8 are [0, 0.15 x 7]: only seven are above the mean.
+      expect(tier([...edge, 0.15]).tier).toBe("none");
+    });
+
+    it("does not flag eight above the mean when one reading in between is below it", async () => {
+      const { tier } = await load();
+      // Last 8 are [0.15, 0.15, 0, 0.15 x 4, 0.15]: the 0 breaks the run.
+      expect(tier([...dip, 0.15]).tier).toBe("none");
+    });
+  });
+
   it("uses MIN_SIGMA so a flat baseline does not turn a blip into a breach", async () => {
     const { tier, MIN_BASELINE } = await load();
     const flat = Array(MIN_BASELINE).fill(0);
