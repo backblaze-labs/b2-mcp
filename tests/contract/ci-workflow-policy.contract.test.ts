@@ -237,10 +237,17 @@ describe("CI workflow policy", () => {
       /QK_APP_PRIVATE_KEY|"secrets":"inherit"|include-expensive|private-reusable/,
     );
     const nativeReports = inspection.steps.find((step) => step.id === "native_reports")!;
+    expect(inventory.env?.GITHUB_TOKEN).toBe("${{ github.token }}");
+    expect(inventory.run).toContain('--archives-dir "$RUNNER_TEMP/qk-native-archives"');
+    expect(inventory.run).toContain('--native-context "$RUNNER_TEMP/qk-subject.json"');
+    expect(inventory.run).toContain("--verify-native-provider");
+    expect(inventory.run).not.toMatch(/--reports-dir|--report-run-id|--report-run-attempt/);
     expect(nativeReports.with).toMatchObject({
       "artifact-ids": "${{ steps.subject.outputs.artifact_ids }}",
       "run-id": "${{ steps.subject.outputs.run_id }}",
       "merge-multiple": false,
+      "skip-decompress": true,
+      path: "${{ runner.temp }}/qk-native-archives",
     });
     const output = inspection.steps.find((step) => step.name === "Preserve advisory outputs")!;
     expect(output.with?.path).toBe("${{ runner.temp }}/qk-advisory/");
@@ -260,6 +267,28 @@ describe("CI workflow policy", () => {
   });
 
   it.each([
+    [
+      "automatic native decompression",
+      (copy: QkWorkflow) => {
+        copy.jobs["quality-keeper"]!.steps.find((step) => step.id === "native_reports")!.with![
+          "skip-decompress"
+        ] = false;
+      },
+    ],
+    [
+      "missing native context",
+      (copy: QkWorkflow) => {
+        const step = copy.jobs["quality-keeper"]!.steps.find((step) => step.id === "inventory")!;
+        step.run = step.run!.replace('--native-context "$RUNNER_TEMP/qk-subject.json"', "");
+      },
+    ],
+    [
+      "missing provider verification",
+      (copy: QkWorkflow) => {
+        const step = copy.jobs["quality-keeper"]!.steps.find((step) => step.id === "inventory")!;
+        step.run = step.run!.replace("--verify-native-provider", "");
+      },
+    ],
     [
       "write-capable inspection",
       (copy: QkWorkflow) => {
