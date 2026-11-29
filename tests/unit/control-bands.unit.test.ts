@@ -48,6 +48,15 @@ describe("control-band detector", () => {
     });
   });
 
+  it.each([
+    [3, [0.26, 0.27, 0.05, 0.26, 0.05], "none"],
+    [4, [0.26, 0.27, 0.26, 0.05, 0.27], "2sigma"],
+    [5, [0.26, 0.27, 0.26, 0.27, 0.26], "2sigma"],
+  ])("pins the 4-of-5 drift boundary: %i of 5 above 1 sigma", async (_n, tail, expected) => {
+    const { tier } = await load();
+    expect(tier([...baseline, ...tail]).tier).toBe(expected);
+  });
+
   describe("drift: 8 readings in a row above the mean", () => {
     // Baseline of 3 x 0.4, 6 x 0 and 7 x 0.15 (any order): mean 2.25 / 16 = 0.140625,
     // sample stdev ~0.146, so 1 sigma sits near 0.287. A 0.15 reading is above the mean

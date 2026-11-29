@@ -64,7 +64,17 @@ test("Changie reproduces the committed changelog and preserves migrated entries"
       changie("batch", "v999999.0.0", "--allow-no-changes=false");
     }
     const batched = entries(changie("merge", "--dry-run"));
+    // These per-PR dependency entries were collapsed into one net v0.2.3 entry.
+    const superseded = [
+      "Consolidated the open Dependabot updates",
+      "Bumped the AWS SDK group",
+      "Bumped `@modelcontextprotocol/server` `2.0.0` → `2.2.0`",
+      "Bumped dev and build tooling",
+      "Patched transitive dev-toolchain advisories", // reworded: retired exception dropped
+    ];
+    assert.ok(batched.some((c) => c.body.startsWith("Net dependency changes since v0.2.2")));
     for (const entry of pending) {
+      if (superseded.some((prefix) => entry.body.startsWith(prefix))) continue;
       assert.ok(
         batched.some((candidate) => candidate.kind === entry.kind && candidate.body === entry.body),
         `migrated ${entry.kind} entry was omitted or altered: ${entry.body.split("\n")[0]}`,

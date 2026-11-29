@@ -162,7 +162,19 @@ describe("release preparation standard", () => {
     const laterReleases = readdirSync(join(root, ".changes"))
       .filter((name) => /^v[\d.]+\.md$/.test(name) && !historical.has(name))
       .flatMap((name) => changeEntries(readFileSync(join(root, ".changes", name), "utf8")));
+    // These per-PR dependency entries were collapsed into one net v0.2.3 entry.
+    const superseded = [
+      "Consolidated the open Dependabot updates",
+      "Bumped the AWS SDK group",
+      "Bumped `@modelcontextprotocol/server` `2.0.0` → `2.2.0`",
+      "Bumped dev and build tooling",
+      "Patched transitive dev-toolchain advisories", // reworded: retired exception dropped
+    ];
+    expect(
+      laterReleases.some((entry) => entry.body.startsWith("Net dependency changes since v0.2.2")),
+    ).toBe(true);
     for (const entry of pending) {
+      if (superseded.some((prefix) => entry.body.startsWith(prefix))) continue;
       expect(
         [...fragments, ...laterReleases].filter(
           (candidate) => candidate.kind === entry.kind && candidate.body === entry.body,
