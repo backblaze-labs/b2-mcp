@@ -39,6 +39,7 @@ jobs:
 
       - name: Checkout trusted QK
         if: steps.access.outputs.ready == 'true'
+        # actions/checkout v7.0.1; reviewed 2026-11-28.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: backblaze-labs/quality-keeper
@@ -49,6 +50,7 @@ jobs:
 
       - name: Set up trusted Python runtime
         if: steps.access.outputs.ready == 'true'
+        # actions/setup-python v7.1.0; reviewed 2026-11-28.
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -77,6 +79,7 @@ jobs:
         id: native_reports
         if: steps.subject.outputs.should_run == 'true' && steps.subject.outputs.artifact_ids != ''
         continue-on-error: true
+        # actions/download-artifact v8.0.2; reviewed 2026-11-28.
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ steps.subject.outputs.artifact_ids }}
@@ -87,6 +90,7 @@ jobs:
 
       - name: Checkout metadata subject
         if: steps.subject.outputs.should_run == 'true'
+        # actions/checkout v7.0.1; reviewed 2026-11-28.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ steps.subject.outputs.source_repository }}
@@ -145,6 +149,7 @@ jobs:
 
       - name: Preserve advisory outputs
         if: always()
+        # actions/upload-artifact v7.0.2; reviewed 2026-11-28.
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qk-metadata-advisory
@@ -173,6 +178,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Checkout trusted publisher
+        # actions/checkout v7.0.1; reviewed 2026-11-28.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: backblaze-labs/quality-keeper
@@ -182,6 +188,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up trusted publisher runtime
+        # actions/setup-python v7.1.0; reviewed 2026-11-28.
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -195,6 +202,7 @@ jobs:
           uv sync --frozen --no-dev --project "$GITHUB_WORKSPACE/.qk-tool" --python "$(command -v python)"
 
       - name: Download generated advisory only
+        # actions/download-artifact v8.0.2; reviewed 2026-11-28.
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: qk-metadata-advisory

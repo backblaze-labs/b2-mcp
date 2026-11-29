@@ -114,6 +114,7 @@ describe("CI workflow policy", () => {
     needs?: string;
     env?: Record<string, string>;
     permissions: Record<string, string>;
+    outputs?: Record<string, string>;
     steps: QkStep[];
     "continue-on-error"?: boolean;
     concurrency?: { group: string; "cancel-in-progress": boolean };
@@ -214,12 +215,26 @@ describe("CI workflow policy", () => {
       );
       expect(install.env?.UV_PROJECT_ENVIRONMENT).toBe("${{ runner.temp }}/qk-env");
     }
+    expect(inspection.outputs).toEqual({
+      has_report: "${{ steps.inventory.outputs.has_report }}",
+      pr_number: "${{ steps.subject.outputs.pr_number }}",
+    });
+    const inventory = inspection.steps.find((step) => step.id === "inventory")!;
+    expect(inventory.env).toMatchObject({ SUBJECT_SHA: "${{ steps.subject.outputs.revision }}" });
+    const publisher = report.steps.find(
+      (step) => step.name === "Publish scoped advisory for the current PR revision",
+    )!;
+    expect(publisher.env).toEqual({
+      GITHUB_TOKEN: "${{ github.token }}",
+      PR_NUMBER: "${{ needs.quality-keeper.outputs.pr_number }}",
+    });
+    expect(publisher.run).toContain('--repository "$GITHUB_REPOSITORY" --pr-number "$PR_NUMBER"');
     const allRuns = [...inspection.steps, ...report.steps].map((step) => step.run ?? "").join("\n");
     expect([...allRuns.matchAll(/\/quality-keeper"\s+([\w-]+)/g)].map((match) => match[1])).toEqual(
       ["advisory-subject", "advisory-inventory", "advisory-comment"],
     );
     expect(JSON.stringify(document)).not.toMatch(
-      /QK_APP_PRIVATE_KEY|secrets: inherit|include-expensive|private-reusable/,
+      /QK_APP_PRIVATE_KEY|"secrets":"inherit"|include-expensive|private-reusable/,
     );
     const nativeReports = inspection.steps.find((step) => step.id === "native_reports")!;
     expect(nativeReports.with).toMatchObject({
@@ -292,7 +307,12 @@ describe("CI workflow policy", () => {
         copy.jobs.report!.steps[0]!["working-directory"] = ".qk-target";
       },
     ],
-    ["secrets inheritance", (copy: QkWorkflow) => { Object.assign(copy.jobs.report!, { secrets: "inherit" }); }],
+    [
+      "secrets inheritance",
+      (copy: QkWorkflow) => {
+        Object.assign(copy.jobs.report!, { secrets: "inherit" });
+      },
+    ],
   ])("rejects public QK policy drift: %s", (_label, mutate) => {
     const copy = structuredClone(parsedQk);
     (mutate as (workflow: QkWorkflow) => void)(copy);
