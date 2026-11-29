@@ -293,6 +293,10 @@ describe("CI workflow policy", () => {
       },
     ],
     [
+      "bare target test command",
+      (copy: QkWorkflow) => { copy.jobs["quality-keeper"]!.steps.push({ run: "pytest" }); },
+    ],
+    [
       "full source assessment",
       (copy: QkWorkflow) => {
         const step = copy.jobs["quality-keeper"]!.steps.find(
