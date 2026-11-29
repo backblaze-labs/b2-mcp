@@ -200,7 +200,7 @@ describe("CI workflow policy", () => {
           expect(step.with?.["persist-credentials"]).toBe(false);
         }
         expect(step.run ?? "").not.toMatch(
-          /\b(?:pnpm|npm|npx|pytest|nox|gradlew|make)\s|\bgo test\b/,
+          /\b(?:pnpm|npm|npx|pytest|nox|gradlew|make)(?:\s|$)|\bgo\s+test\b/,
         );
         if (step.run?.includes(".qk-target")) {
           expect(step.id).toBe("inventory");
@@ -294,7 +294,9 @@ describe("CI workflow policy", () => {
     ],
     [
       "bare target test command",
-      (copy: QkWorkflow) => { copy.jobs["quality-keeper"]!.steps.push({ run: "pytest" }); },
+      (copy: QkWorkflow) => {
+        copy.jobs["quality-keeper"]!.steps.push({ run: "pytest" });
+      },
     ],
     [
       "full source assessment",
