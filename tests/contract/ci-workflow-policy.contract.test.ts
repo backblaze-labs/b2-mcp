@@ -1,7 +1,7 @@
-import { parse as parseWorkflowYaml } from "yaml";
 import { readFileSync } from "fs";
-import { join } from "path";
 import { createRequire } from "module";
+import { join } from "path";
+import { parse as parseWorkflowYaml } from "yaml";
 import { root } from "./support";
 
 const nodeRequire = createRequire(__filename);
@@ -292,6 +292,7 @@ describe("CI workflow policy", () => {
         copy.jobs.report!.steps[0]!["working-directory"] = ".qk-target";
       },
     ],
+    ["secrets inheritance", (copy: QkWorkflow) => { Object.assign(copy.jobs.report!, { secrets: "inherit" }); }],
   ])("rejects public QK policy drift: %s", (_label, mutate) => {
     const copy = structuredClone(parsedQk);
     (mutate as (workflow: QkWorkflow) => void)(copy);
