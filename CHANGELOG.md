@@ -45,13 +45,15 @@ See [CONTRIBUTING.md](https://github.com/backblaze-labs/b2-mcp/blob/main/CONTRIB
   `maxItems` 10000), and the email `pattern` regex changed with the zod bump.
   (#481, #500, #503, #504, #518, #525, #526, #527)
 - Adopt Changie release fragments, require release milestones, and verify signed release tags before preparing artifacts. (#563)
+- Presigned uploads now bind the approved Content-Type header, so an uploader that omits it or sends a different one (for example `curl -T`) is rejected where v0.2.2 accepted it. Results include `requiredHeaders`; send them exactly as returned. (#567)
+- Tool input is now capped at 10,000 elements in total before schema validation runs, counted across all nested arrays and objects. Multipart completion is therefore limited by total elements rather than the advertised `maxItems: 10000` on `parts`: 3,332 parts (10,000 elements) are accepted and 3,333 are rejected. Larger uploads need fewer, larger parts. (#525)
 
 ### Fixed
 
 - `s3_copy_object` with `REPLACE` and `s3_create_multipart_upload` reject
-  browser-executable content types in the shared S3 adapter. Unlike
-  `s3_put_object`, copy still permits an omitted or empty `contentType`, which
-  lets S3 reset it to the default type instead of retaining the source type.
+  browser-executable content types in the shared S3 adapter. An omitted or empty
+  `contentType` is still permitted on `s3_copy_object`, which lets S3 reset it to
+  the default type instead of retaining the source type.
   `COPY` continues to ignore a supplied content type. (#542)
 - `s3_put_object` accepts an empty `content` string and stores a zero-byte
   object instead of answering "Either filePath or content must be provided."
@@ -59,7 +61,6 @@ See [CONTRIBUTING.md](https://github.com/backblaze-labs/b2-mcp/blob/main/CONTRIB
 - Ignore non-CSV objects when choosing the comparison snapshot for usage growth. (#571)
 - Validate multipart copy source versions against their bucket and object key before copying. Versioned copies reject conflicting or malformed selectors; unversioned copy sources pass through unchanged.
 - Treat an empty `copySourceVersionId` as omitted for compatibility; embedded source versions are still validated; omit both version selectors to copy the current version.
-- Presigned uploads now bind the approved Content-Type header; results include `requiredHeaders` with the exact Content-Type the upload must send.
 - Stage save-to-path downloads before creating destination directories so transfer failures leave no new directories or partial files. Finalization errors preserve parent directories; a hard kill can leave a .part file while the final path remains unchanged.
 - Local filesystem policy refusals for `s3_put_object` `filePath` and `s3_get_object` `saveToPath`, including a configured `B2_FILE_ROOT` that does not exist, now return `bad_request` (HTTP 400) instead of `internal_error` (HTTP 500). (#452)
 - Concurrent first report reads now reuse one S3 client, preventing an overwritten client from leaking. (#559)

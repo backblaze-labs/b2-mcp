@@ -71,8 +71,37 @@ test("Changie reproduces the committed changelog and preserves migrated entries"
       "Bumped `@modelcontextprotocol/server` `2.0.0` → `2.2.0`",
       "Bumped dev and build tooling",
       "Patched transitive dev-toolchain advisories", // reworded: retired exception dropped
+      "`s3_copy_object` with `REPLACE`", // reworded: put_object also permits omitted contentType
     ];
-    assert.ok(batched.some((c) => c.body.startsWith("Net dependency changes since v0.2.2")));
+    // The skip list above must not let these consolidated entries be deleted.
+    const net = batched.find((c) => c.body.startsWith("Net dependency changes since v0.2.2"));
+    assert.ok(net, "consolidated dependency entry is missing");
+    for (const text of [
+      "`@modelcontextprotocol/server` `2.0.0` → `2.4.0`",
+      "`zod` `4.5.4` → `4.6.7`",
+      "`3.1125.0` → `3.1156.0`",
+      "`@smithy/types`",
+    ]) {
+      assert.ok(net.body.includes(text), `consolidated dependency entry lost ${text}`);
+    }
+    assert.ok(
+      batched.some(
+        (c) =>
+          c.kind === "Fixed" &&
+          c.body.startsWith("`s3_copy_object` with `REPLACE`") &&
+          c.body.includes("is still permitted on `s3_copy_object`"),
+      ),
+      "reworded copy content-type entry is missing",
+    );
+    assert.ok(
+      batched.some(
+        (c) =>
+          c.kind === "Security" &&
+          c.body.includes("GHSA-6qxp-vccf-f47h") &&
+          c.body.includes("`2.0.0` → `2.4.0`"),
+      ),
+      "Security advisory entry is missing",
+    );
     for (const entry of pending) {
       if (superseded.some((prefix) => entry.body.startsWith(prefix))) continue;
       assert.ok(
