@@ -150,6 +150,7 @@ jobs:
       - name: Install pnpm
         if: steps.key.outputs.enabled == 'true'
         shell: bash
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - if: steps.key.outputs.enabled == 'true'
