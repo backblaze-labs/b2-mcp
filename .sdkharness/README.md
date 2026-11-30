@@ -111,7 +111,7 @@ them as `n/a` with that reason (`bin/resilience/not-applicable.tsv` there).
 - **Only the loopback simulator.** `run-health`, `run-conformance` and `run-resilience` refuse any
   `SDKHARNESS_SIMULATOR_HTTPS_URL` that is not `https://127.0.0.1:<port>`. The server reaches it
   through the test-only endpoint override (`NODE_ENV=test`, `B2_TEST_REALM`; see `docs/TESTING.md`)
-  at the fixture host `b2-simulator-loopback.backblaze.net`, which
+  at the fixture host `b2-simulator.localhost`, which
   `test-support/loopback-dns-preload.cjs` resolves to `127.0.0.1` inside the server process only,
   trusting the simulator's certificate (`SDKHARNESS_SIMULATOR_CA`).
 - **Only the simulator's fixed test credential** (`sim-test-id` / `sim-test-secret`, in the source; the key id must not contain the key, which the server redacts wherever it appears, a presigned URL included).
