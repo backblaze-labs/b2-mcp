@@ -142,8 +142,14 @@ function stripAnsi(text) {
   return text.replace(ansiEscapePattern, "");
 }
 
+// Sourcemap sources and metafile inputs are paths relative to this workspace,
+// so it sits at a fixed depth inside the checkout to keep the measured sizes
+// independent of the checkout location and TMPDIR.
+const dryRunParentDir = path.join(root, "node_modules", ".cache");
+
 function runWranglerDryRun(config) {
-  const workspace = mkdtempSync(path.join(os.tmpdir(), "b2-mcp-worker-dry-run-"));
+  mkdirSync(dryRunParentDir, { recursive: true });
+  const workspace = mkdtempSync(path.join(dryRunParentDir, "b2-mcp-worker-dry-run-"));
   let failureMessage;
   let workspaceTransferred = false;
   try {
