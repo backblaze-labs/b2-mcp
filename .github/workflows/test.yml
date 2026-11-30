@@ -33,7 +33,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -59,7 +59,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -103,7 +103,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -133,7 +133,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -214,7 +214,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -248,7 +248,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -285,7 +285,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -326,7 +326,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -367,7 +367,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -511,7 +511,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -549,7 +549,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -615,7 +615,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -877,7 +877,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -916,7 +916,7 @@ jobs:
       # pnpm version from package.json packageManager, via the runner npm.
       - name: Install pnpm
         shell: bash
-        # Switch back to pnpm/action-setup once its publisher is verified on the Marketplace.
+        # Switch back to pnpm's action-setup once its publisher is verified on the Marketplace.
         run: npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
       # actions/setup-node v7, reviewed 2026-08-06.
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
