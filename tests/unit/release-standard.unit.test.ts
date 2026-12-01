@@ -207,6 +207,10 @@ describe("release preparation standard", () => {
         "Security",
         "Patched transitive dev-toolchain advisories",
         [
+          "`cross-spawn`",
+          "7.1.2",
+          "#640",
+          "`tools/mutation`",
           "`brace-expansion`",
           "`proxy-addr`",
           "`smol-toml`",
