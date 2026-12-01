@@ -29,6 +29,8 @@ minimumReleaseAgeExclude:
   - node-forge@1.4.1
 overrides:
   cross-spawn: '>=7.1.0 <8'
+  # ws GHSA-xxxx (1251030, high, dev-only via the MCP inspector/wrangler): fixed in 8.23.0.
+  ws: '>=8.23.0 <9'
   # Force the dev-only mcpb packer's interactive-editor path off vulnerable
   # tmp 0.0.33 (GHSA path-traversal); mcpb pack never prompts, but the audit
   # scans dev deps. external-editor is tmp's only consumer.
