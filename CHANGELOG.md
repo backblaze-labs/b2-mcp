@@ -99,6 +99,10 @@ validate multipart completion bounds, and omit the no-op multipart ACL. (Refs #5
   `deploy/customer-hosted` lockfiles. `cross-spawn` is overridden to 7.1.2
   in the root, `deploy/customer-hosted`, and `tools/mutation` workspaces
   for GHSA-ghv9-86vm-4v8m. (#481, #640)
+  `ws` is overridden to the patched 8.23 line (GHSA 1251030), `minimatch` to
+  the patched 11.0.8+ line (GHSA 1251034/1244623), and `tar` pinned to 7.5.21
+  (GHSA 1251052); all dev-only, in the root and `deploy/customer-hosted`
+  lockfiles. (#640, #643, #647)
 - Patched the dev-only `node-forge` (GHSA-86w9-cpqp-85rv, fixed in 1.4.1) and
   `qs` (GHSA-6pq8-jhm2-2vcw, fixed in 6.16.1) advisories via pnpm overrides in
   the root, `deploy/customer-hosted`, and `tools/mutation` workspaces, and
