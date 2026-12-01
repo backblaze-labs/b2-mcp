@@ -233,7 +233,7 @@ describe("release tag commit gate", () => {
         run("git", ["config", "user.name", "Release Test"]);
         run("git", ["-c", "commit.gpgSign=false", "commit", "--allow-empty", "-m", "release"]);
         const sha = run("git", ["rev-parse", "HEAD"]);
-        if (scenario === "lightweight") run("git", ["tag", "v0.2.3"]);
+        if (scenario === "lightweight") run("git", ["-c", "tag.gpgSign=false", "tag", "v0.2.3"]);
         else if (scenario === "signed") {
           run("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(fixture, "key")]);
           run("git", [
@@ -262,6 +262,8 @@ describe("release tag commit gate", () => {
         expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(
           scenario === "wrong-commit" || scenario === "lightweight" ? 1 : 0,
         );
+        if (scenario === "lightweight")
+          expect(result.stdout + result.stderr).toContain("annotated");
       } finally {
         rmSync(fixture, { recursive: true, force: true });
       }

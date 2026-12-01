@@ -119,7 +119,10 @@ jobs:
           set -euo pipefail
           # Require an annotated tag and bind it to the ci-green release commit
           # before any candidate tag code executes. Tag signing is not required.
-          test "$(git cat-file -t "refs/tags/${PUBLISH_TAG}")" = tag
+          if [ "$(git cat-file -t "refs/tags/${PUBLISH_TAG}")" != tag ]; then
+            echo "::error::Release tag ${PUBLISH_TAG} must be an annotated tag; create it with git tag -a."
+            exit 1
+          fi
           test "$(git rev-parse "refs/tags/${PUBLISH_TAG}^{commit}")" = "${EXPECTED_RELEASE_SHA}"
       # `pnpm run verify` includes simulator-backed tests (docs/TESTING.md). The
       # deploy key is used here, while the workspace still holds the trusted

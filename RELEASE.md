@@ -225,7 +225,8 @@ exists. For the first public package only:
      (not a specific value) is what fails.
 3. Commit the bump and create the annotated tag. Release-tag signing is not
    required; any provenance control is tracked in Backblaze/blazer#605. CI
-   binds the tag to the resolved release commit before candidate code executes:
+   rejects a lightweight tag and binds the tag to the resolved release commit
+   before candidate code executes:
 
    ```bash
    git add -A .changes CHANGELOG.md package.json server.json lhm.plugin.json mcpb/manifest.json docs/DEPLOY.md docs/references/deployment
