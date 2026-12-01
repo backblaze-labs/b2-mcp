@@ -3,7 +3,7 @@
 This file is the production contract for every hosted deployment guide. A
 provider guide may add stricter controls, but it must not weaken these rules.
 
-Last verified: 2026-11-27. Repository baseline commit: `0a4aead`. Package
+Last verified: 2026-12-01. Repository baseline commit: `6dfe339`. Package
 version: `0.2.3`. MCP revision: 2026-07-28. Documentation owner: Gonza.
 
 ## Credential Contract

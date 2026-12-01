@@ -102,6 +102,33 @@ test("Changie reproduces the committed changelog and preserves migrated entries"
       ),
       "Security advisory entry is missing",
     );
+    for (const [kind, prefix, required] of [
+      [
+        "Security",
+        "Patched transitive dev-toolchain advisories",
+        [
+          "`brace-expansion`",
+          "`proxy-addr`",
+          "`smol-toml`",
+          "`source-map-js`",
+          "`sharp`",
+          "root",
+          "`deploy/customer-hosted`",
+          "#481",
+        ],
+      ],
+      [
+        "Changed",
+        "Presigned uploads now bind",
+        ["Content-Type", "`requiredHeaders`", "send them exactly", "#567"],
+      ],
+      ["Changed", "Tool input is now capped", ["10,000 elements", "3,332", "3,333", "#525"]],
+    ]) {
+      const entry = batched.find((item) => item.kind === kind && item.body.startsWith(prefix));
+      assert.ok(entry, `${prefix} entry is missing`);
+      for (const text of required)
+        assert.ok(entry.body.toLowerCase().includes(text.toLowerCase()), `${prefix} lost ${text}`);
+    }
     for (const entry of pending) {
       if (superseded.some((prefix) => entry.body.startsWith(prefix))) continue;
       assert.ok(

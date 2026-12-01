@@ -202,6 +202,35 @@ describe("release preparation standard", () => {
       ),
       "Security advisory entry",
     ).toBe(true);
+    for (const [kind, prefix, required] of [
+      [
+        "Security",
+        "Patched transitive dev-toolchain advisories",
+        [
+          "`brace-expansion`",
+          "`proxy-addr`",
+          "`smol-toml`",
+          "`source-map-js`",
+          "`sharp`",
+          "root",
+          "`deploy/customer-hosted`",
+          "#481",
+        ],
+      ],
+      [
+        "Changed",
+        "Presigned uploads now bind",
+        ["Content-Type", "`requiredHeaders`", "send them exactly", "#567"],
+      ],
+      ["Changed", "Tool input is now capped", ["10,000 elements", "3,332", "3,333", "#525"]],
+    ] as const) {
+      const entry = laterReleases.find(
+        (item) => item.kind === kind && item.body.startsWith(prefix),
+      );
+      expect(entry, prefix).toBeDefined();
+      for (const text of required)
+        expect(entry?.body.toLowerCase(), prefix).toContain(text.toLowerCase());
+    }
     for (const entry of pending) {
       if (superseded.some((prefix) => entry.body.startsWith(prefix))) continue;
       expect(

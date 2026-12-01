@@ -218,8 +218,8 @@ Use the shared security contract first:
 
 ## Verification Record
 
-- Last verified: 2026-11-27
-- Repository baseline commit: `0a4aead`
+- Last verified: 2026-12-01
+- Repository baseline commit: `6dfe339`
 - Package version: `0.2.3`
 - MCP revision: 2026-07-28
 - Runtime: Worker isolate, `nodejs_compat`, compatibility date `2026-08-14`
