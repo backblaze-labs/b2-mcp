@@ -73,7 +73,7 @@ The canonical container image is:
 - Registry image: `ghcr.io/backblaze-labs/b2-mcp`
 - Immutable version tag: package version without the leading `v` (for example,
   `0.1.0`)
-- Immutable compatibility tag: signed release tag (for example, `v0.1.0`)
+- Immutable compatibility tag: release tag (for example, `v0.1.0`)
 - Supported platforms: `linux/amd64` and `linux/arm64`
 
 The release workflow does not publish a mutable `latest` container tag. Consumers

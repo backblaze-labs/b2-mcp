@@ -254,7 +254,7 @@ The only repository workflow allowed to publish npm packages is
   GHCR package fails the workflow at the visibility gate until an owner sets the
   relevant package visibility to Public and reruns the same tag;
 - publishes only immutable container tags: the package version without a leading
-  `v` and the matching signed release tag; no mutable `latest` tag is produced;
+  `v` and the matching release tag; no mutable `latest` tag is produced;
 - uses npm trusted publishing with `id-token: write` and an OIDC preflight;
 - publishes the staged package directory with lifecycle scripts disabled:
   `npm publish <staged-package-directory> --provenance --access public --ignore-scripts`;

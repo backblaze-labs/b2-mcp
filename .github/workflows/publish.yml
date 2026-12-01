@@ -111,17 +111,18 @@ jobs:
             --remote "${PUBLISH_REMOTE}" \
             --wait-for-ci-green-timeout-ms 1200000 \
             --wait-for-ci-green-interval-ms 30000
-      - name: Verify release tag signature
+      - name: Verify release tag points at the release commit
         env:
           PUBLISH_TAG: ${{ steps.request.outputs.tag }}
           EXPECTED_RELEASE_SHA: ${{ steps.ref.outputs.checkout_sha }}
         run: |
           set -euo pipefail
-          # Use the signer allowlist from the trusted ci-green checkout, before
-          # any candidate tag code executes. Existing release tags use SSH.
-          git -c gpg.format=ssh \
-            -c gpg.ssh.allowedSignersFile=.github/release-signers \
-            verify-tag "${PUBLISH_TAG}"
+          # Require an annotated tag and bind it to the ci-green release commit
+          # before any candidate tag code executes. Tag signing is not required.
+          if [ "$(git cat-file -t "refs/tags/${PUBLISH_TAG}")" != tag ]; then
+            echo "::error::Release tag ${PUBLISH_TAG} must be an annotated tag; create it with git tag -a."
+            exit 1
+          fi
           test "$(git rev-parse "refs/tags/${PUBLISH_TAG}^{commit}")" = "${EXPECTED_RELEASE_SHA}"
       # `pnpm run verify` includes simulator-backed tests (docs/TESTING.md). The
       # deploy key is used here, while the workspace still holds the trusted
