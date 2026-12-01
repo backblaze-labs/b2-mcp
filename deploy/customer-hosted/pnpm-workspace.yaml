@@ -51,7 +51,9 @@ overrides:
   '@vercel/fun>tar': 7.5.21
   # Force every node-tar consumer (e.g. @vercel/container pulls a vulnerable 7.x)
   # onto the patched line off the PAX/recursion DoS advisories (fixed 7.5.21).
-  tar: '>=7.5.21'
+  # node-tar 1251052 (high, dev-only): 7.5.22-7.5.x are vulnerable and the fix is only in tar 8,
+  # which breaks the node-pre-gyp consumers; pin to 7.5.21, which also carries the PAX/recursion fix.
+  tar: 7.5.21
   '@vercel/fun>@tootallnate/once': 2.0.1
   '@vercel/hono>path-to-regexp': 8.4.0
   '@vercel/node>path-to-regexp': 6.3.0
