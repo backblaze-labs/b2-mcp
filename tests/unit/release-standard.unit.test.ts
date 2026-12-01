@@ -223,8 +223,13 @@ describe("release preparation standard", () => {
       ],
       [
         "Changed",
-        "Presigned uploads now bind",
-        ["Content-Type", "`requiredHeaders`", "send them exactly", "#567"],
+        "**Breaking:** Presigned uploads now bind",
+        [
+          "Content-Type",
+          "`curl -T`",
+          "Results include `requiredHeaders`; send them exactly as returned.",
+          "#567",
+        ],
       ],
       ["Changed", "Tool input is now capped", ["10,000 elements", "3,332", "3,333", "#525"]],
     ] as const) {
