@@ -258,8 +258,9 @@ describe("release tag commit gate", () => {
             EXPECTED_RELEASE_SHA: scenario === "wrong-commit" ? "0".repeat(40) : sha,
           },
         });
+        // Only an annotated tag on the release commit passes; signing is not required.
         expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(
-          scenario === "wrong-commit" ? 1 : 0,
+          scenario === "wrong-commit" || scenario === "lightweight" ? 1 : 0,
         );
       } finally {
         rmSync(fixture, { recursive: true, force: true });

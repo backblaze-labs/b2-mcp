@@ -117,8 +117,9 @@ jobs:
           EXPECTED_RELEASE_SHA: ${{ steps.ref.outputs.checkout_sha }}
         run: |
           set -euo pipefail
-          # Bind the tag to the ci-green release commit before any candidate
-          # tag code executes. Tag signing is not required.
+          # Require an annotated tag and bind it to the ci-green release commit
+          # before any candidate tag code executes. Tag signing is not required.
+          test "$(git cat-file -t "refs/tags/${PUBLISH_TAG}")" = tag
           test "$(git rev-parse "refs/tags/${PUBLISH_TAG}^{commit}")" = "${EXPECTED_RELEASE_SHA}"
       # `pnpm run verify` includes simulator-backed tests (docs/TESTING.md). The
       # deploy key is used here, while the workspace still holds the trusted
