@@ -1,0 +1,3 @@
+kind: Changed
+body: Remove the signed release tag requirement from the publish workflow; the workflow still verifies that the tag points at the release commit. (#644)
+time: 2026-12-01T12:00:00.000000+00:00
