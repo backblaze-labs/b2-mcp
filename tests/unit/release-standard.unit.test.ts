@@ -1,4 +1,12 @@
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { spawnSync } from "child_process";
@@ -67,26 +75,12 @@ describe("release preparation standard", () => {
     }
   });
 
-  it("signs release tags with the reviewed SSH key", () => {
+  it("documents an annotated, unsigned release tag", () => {
     const release = readFileSync(join(root, "RELEASE.md"), "utf8");
-    const command = release.match(/^\s*git -c gpg\.format=ssh .* tag -s vX\.Y\.Z .*$/m)?.[0] ?? "";
-    expect(command, "documented SSH signing command").not.toBe("");
-    const result = spawnSync("bash", ["-c", `git() { printf '%s\\n' "$@"; }; ${command}`], {
-      encoding: "utf8",
-      env: { ...process.env, RELEASE_SIGNING_KEY: "/tmp/reviewed-release-key" },
-    });
-    expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout.trim().split("\n")).toEqual([
-      "-c",
-      "gpg.format=ssh",
-      "-c",
-      "user.signingkey=/tmp/reviewed-release-key",
-      "tag",
-      "-s",
-      "vX.Y.Z",
-      "-m",
-      "vX.Y.Z",
-    ]);
+    expect(release).toMatch(/^\s*git tag -a vX\.Y\.Z -m vX\.Y\.Z$/m);
+    expect(release).not.toMatch(/release-signers|RELEASE_SIGNING_KEY|tag -s|verify-tag/);
+    expect(release).toMatch(/Release-tag\s+signing\s+is\s+not\s+required/);
+    expect(existsSync(join(root, ".github/release-signers"))).toBe(false);
   });
 
   it("previews the explicitly selected version before the npm bump", () => {
@@ -276,9 +270,9 @@ describe("release preparation standard", () => {
   });
 });
 
-describe("release tag signature gate", () => {
-  it.each(["approved", "unapproved", "unsigned", "lightweight", "wrong-commit"])(
-    "verifies the real %s tag before candidate code executes",
+describe("release tag commit gate", () => {
+  it.each(["signed", "unsigned", "lightweight", "wrong-commit"])(
+    "binds the real %s tag to the release commit before candidate code executes",
     (scenario) => {
       const steps = workflow.jobs.prepare.steps as Array<{
         name?: string;
@@ -287,25 +281,26 @@ describe("release tag signature gate", () => {
         env?: Record<string, unknown>;
         with?: Record<string, unknown>;
       }>;
-      const signatureIndex = steps.findIndex(
-        (step) => step.name === "Verify release tag signature",
+      expect(steps.some((step) => step.name === "Verify release tag signature")).toBe(false);
+      const gateIndex = steps.findIndex(
+        (step) => step.name === "Verify release tag points at the release commit",
       );
-      expect(
-        signatureIndex,
-        "publish prepare must explicitly verify tag signatures",
-      ).toBeGreaterThan(0);
-      const signature = steps[signatureIndex];
-      expect(signature.run).toContain("verify-tag");
-      expect(signature.env).toMatchObject({
+      expect(gateIndex, "publish prepare must bind the tag to the release commit").toBeGreaterThan(
+        0,
+      );
+      const gate = steps[gateIndex];
+      expect(gate.run).not.toContain("verify-tag");
+      expect(gate.run).not.toContain("release-signers");
+      expect(gate.env).toMatchObject({
         PUBLISH_TAG: "${{ steps.request.outputs.tag }}",
         EXPECTED_RELEASE_SHA: "${{ steps.ref.outputs.checkout_sha }}",
       });
       const checkouts = steps.filter((step) => step.uses?.startsWith("actions/checkout@"));
       expect(checkouts[0].with?.ref).toBe("refs/heads/ci-green");
       expect(checkouts[0].with?.["fetch-depth"]).toBe(0);
-      expect(signatureIndex).toBeLessThan(steps.indexOf(checkouts[1]));
+      expect(gateIndex).toBeLessThan(steps.indexOf(checkouts[1]));
 
-      const fixture = mkdtempSync(join(tmpdir(), "b2-mcp-tag-signature-"));
+      const fixture = mkdtempSync(join(tmpdir(), "b2-mcp-tag-commit-"));
       const run = (command: string, args: string[]) => {
         const result = spawnSync(command, args, { cwd: fixture, encoding: "utf8" });
         if (result.status !== 0) throw new Error(`${command}: ${result.stderr}`);
@@ -317,32 +312,23 @@ describe("release tag signature gate", () => {
         run("git", ["config", "user.name", "Release Test"]);
         run("git", ["-c", "commit.gpgSign=false", "commit", "--allow-empty", "-m", "release"]);
         const sha = run("git", ["rev-parse", "HEAD"]);
-        for (const name of ["approved", "unapproved"]) {
-          run("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(fixture, name)]);
-        }
-        mkdirSync(join(fixture, ".github"));
-        writeFileSync(
-          join(fixture, ".github/release-signers"),
-          `release@example.com namespaces="git" ${readFileSync(join(fixture, "approved.pub"), "utf8")}`,
-        );
-        if (scenario === "unsigned")
-          run("git", ["-c", "tag.gpgSign=false", "tag", "-a", "v0.2.3", "-m", "release"]);
-        else if (scenario === "lightweight")
-          run("git", ["-c", "tag.gpgSign=false", "tag", "v0.2.3"]);
-        else
+        if (scenario === "lightweight") run("git", ["-c", "tag.gpgSign=false", "tag", "v0.2.3"]);
+        else if (scenario === "signed") {
+          run("ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(fixture, "key")]);
           run("git", [
             "-c",
             "gpg.format=ssh",
             "-c",
-            `user.signingkey=${join(fixture, scenario === "unapproved" ? "unapproved" : "approved")}`,
+            `user.signingkey=${join(fixture, "key")}`,
             "tag",
             "-s",
             "v0.2.3",
             "-m",
             "release",
           ]);
+        } else run("git", ["-c", "tag.gpgSign=false", "tag", "-a", "v0.2.3", "-m", "release"]);
 
-        const result = spawnSync("bash", ["-c", signature.run as string], {
+        const result = spawnSync("bash", ["-c", gate.run as string], {
           cwd: fixture,
           encoding: "utf8",
           env: {
@@ -351,9 +337,12 @@ describe("release tag signature gate", () => {
             EXPECTED_RELEASE_SHA: scenario === "wrong-commit" ? "0".repeat(40) : sha,
           },
         });
+        // Only an annotated tag on the release commit passes; signing is not required.
         expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(
-          scenario === "approved" ? 0 : 1,
+          scenario === "wrong-commit" || scenario === "lightweight" ? 1 : 0,
         );
+        if (scenario === "lightweight")
+          expect(result.stdout + result.stderr).toContain("annotated");
       } finally {
         rmSync(fixture, { recursive: true, force: true });
       }

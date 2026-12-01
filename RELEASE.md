@@ -167,7 +167,7 @@ exists. For the first public package only:
    `npm-publish` GitHub environment.
 3. Deprecate the bootstrap version with a note that it is a reserved package
    bootstrap and is not supported for installation.
-4. Push the signed `v0.1.0` tag to run the publish workflow. The workflow must
+4. Push the `v0.1.0` tag to run the publish workflow. The workflow must
    publish the verified package contents with OIDC provenance; do not publish a
    different local tarball to bootstrap the package.
 
@@ -223,19 +223,15 @@ exists. For the first public package only:
      across `DEPLOY.md` and all guides — the deployment-docs contract test derives
      the expected date from `DEPLOY.md` and checks the guides agree, so a mismatch
      (not a specific value) is what fails.
-3. Commit the bump and create the signed tag. Existing release tags use SSH
-   signatures. Set `RELEASE_SIGNING_KEY` to the path of the SSH private key whose
-   public key is reviewed in `.github/release-signers` (for example,
-   `RELEASE_SIGNING_KEY="$HOME/.ssh/release_key"`). Merge key additions or
-   rotations through normal review and let them reach
-   `ci-green` before tagging. CI verifies the tag against that trusted allowlist
-   and binds it to the resolved release commit before candidate code executes:
+3. Commit the bump and create the annotated tag. Release-tag signing is not
+   required; any provenance control is tracked in Backblaze/blazer#605. CI
+   rejects a lightweight tag and binds the tag to the resolved release commit
+   before candidate code executes:
 
    ```bash
    git add -A .changes CHANGELOG.md package.json server.json lhm.plugin.json mcpb/manifest.json docs/DEPLOY.md docs/references/deployment
    git commit -m "chore: release x.y.z"
-   git -c gpg.format=ssh -c user.signingkey="${RELEASE_SIGNING_KEY:?set RELEASE_SIGNING_KEY}" tag -s vX.Y.Z -m vX.Y.Z
-   git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=.github/release-signers verify-tag vX.Y.Z
+   git tag -a vX.Y.Z -m vX.Y.Z
    ```
 4. Push the commit to `main` and let main CI finish before pushing the tag. The
    publish workflow gates on a protected `ci-green` marker, so the tag's commit
