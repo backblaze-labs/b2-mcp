@@ -44,7 +44,7 @@ See [CONTRIBUTING.md](https://github.com/backblaze-labs/b2-mcp/blob/main/CONTRIB
   `parts` array bounds are now `minimum` 1 / `maximum` 10000 (`minItems` 1 /
   `maxItems` 10000), and the email `pattern` regex changed with the zod bump.
   (#481, #500, #503, #504, #518, #525, #526, #527)
-- Adopt Changie release fragments, require release milestones, and verify signed release tags before preparing artifacts. (#563)
+- Adopt Changie release fragments, require release milestones, and verify release tags before preparing artifacts. (#563)
 - **Breaking:** Presigned uploads now bind the approved Content-Type header, so an uploader that omits it or sends a different one (for example `curl -T`) is rejected where v0.2.2 accepted it. Results include `requiredHeaders`; send them exactly as returned. (#567)
 - Tool input is now capped at 10,000 elements in total before schema validation runs, counted across all nested arrays and objects. Multipart completion is therefore limited by total elements rather than the advertised `maxItems: 10000` on `parts`: 3,332 parts (10,000 elements) are accepted and 3,333 are rejected. Larger uploads need fewer, larger parts. (#525)
 
