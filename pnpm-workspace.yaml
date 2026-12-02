@@ -48,12 +48,17 @@ overrides:
   '@vercel/blob>undici': '>=6.29.1 <7'
   '@vercel/express>path-to-regexp': 8.4.0
   '@vercel/fun>path-to-regexp': 8.4.0
-  '@vercel/fun>tar': 7.5.21
-  # Force every node-tar consumer (e.g. @vercel/container pulls a vulnerable 7.x)
-  # onto the patched line off the PAX/recursion DoS advisories (fixed 7.5.21).
-  # node-tar 1251052 (high, dev-only): 7.5.22-7.5.x are vulnerable and the fix is only in tar 8,
-  # which breaks the node-pre-gyp consumers; pin to 7.5.21, which also carries the PAX/recursion fix.
-  tar: 7.5.21
+  # Force every node-tar consumer (e.g. @vercel/container, @vercel/fun, and the
+  # @mapbox/node-pre-gyp pulled in by @vercel/nft) onto tar 8, which patches the
+  # December 2026 wave of node-tar symlink-containment, PAX-header-injection and
+  # path-reservation-DoS advisories (1251100-1251118; several high, one with a
+  # Windows postinstall-RCE path). 8.0.2 is the first release carrying all of them;
+  # the earlier 7.5.21 pin predates this wave and is now itself in range. Every
+  # consumer here is dev-only Vercel/build tooling, and node-pre-gyp's tar usage
+  # (install-time prebuilt-binary extraction) never runs — @vercel/nft loads it
+  # only as a static-analysis binary locator — so the tar 8 node>=22 floor and API
+  # surface are not exercised at runtime. Verified by the full local CI gate.
+  tar: '>=8.0.2 <9'
   '@vercel/fun>@tootallnate/once': 2.0.1
   '@vercel/hono>path-to-regexp': 8.4.0
   '@vercel/node>path-to-regexp': 6.3.0
@@ -76,8 +81,9 @@ overrides:
   fast-uri: '>=3.1.9 <4'
   qs: '>=6.16.1'
   # Dev-only mcpb dependency; force the patched build off the RSA PKCS#1 v1.5
-  # signature verification advisory (GHSA-86w9-cpqp-85rv, fixed 1.4.1).
-  node-forge: '>=1.4.3 <2'
+  # signature verification advisory (GHSA-86w9-cpqp-85rv) and the newer
+  # node-forge advisory GHSA-w73w-hhm4-q25p (<=1.4.3, fixed 1.4.4).
+  node-forge: '>=1.4.4 <2'
   # Dev-only transitive dep; force the patched build off GHSA-2vr4-cq9g-pvrc
   # (ip-address ReDoS/parse advisory affecting >=10.2.0 <=10.5.0, fixed 10.5.1).
   ip-address: '>=10.5.1 <11'
