@@ -1,7 +1,6 @@
 # SDK harness contract
 
-`tests.tsv` is the versioned contract read by Backblaze's centralized SDK quality harness
-(`sdkharness` in `backblaze-labs/demand-side-ai`). This repository owns the executable
+`tests.tsv` is the versioned contract read by Backblaze's centralized SDK quality harness. This repository owns the executable
 assertions in `tests/`; the harness builds this checkout, starts a fresh local B2 simulator,
 and retains and reports the evidence.
 
@@ -61,7 +60,7 @@ Compliance mode is not exercised: a version under it cannot be removed, so the b
 The part bytes of the `large.*` scenarios and the PUTs of `files.upload` and `urls.s3_presign` go to presigned URLs from a client of the check's own
 (`viaPresignedUrl` in `tests/lib/session.mjs`: it connects to the loopback listener and trusts only the simulator's certificate), never through the server.
 
-Where the scenarios assert what real B2 answers (their headers cite it as 'real B2 measurement 2026-10-12'), the simulator at b2-simulator 8a6ce7e or later matches it. `tests/lib/session.mjs` removes a scenario's buckets after aborting the open multipart uploads `s3_list_multipart_uploads` reports, because an open upload does not show in a version listing.
+Where the scenarios assert what real B2 answers (their headers cite it as 'real B2 measurement 2026-10-12'), the B2 simulator used by the harness matches it. `tests/lib/session.mjs` removes a scenario's buckets after aborting the open multipart uploads `s3_list_multipart_uploads` reports, because an open upload does not show in a version listing.
 
 The scenarios that make keys or accounts (`keys.crud`, `keys.multi_bucket`, `api.partner`) start their server with a throwaway file secret sink (`secretSink` in `tests/lib/session.mjs`: `B2_SECRET_SINK=file` and a path in a private temp directory, removed afterwards) so the one-time secrets go to a file the check can read and never to the agent. `api.partner` also gives its server the simulator's fixed fake master key (`B2_MASTER_KEY_ID=sim-master-id`, `B2_MASTER_KEY=sim-master-secret`), because the server registers the Partner tools only for a master key distinct from the application key; the simulator serves the Partner API to that key with no option, so **no scenario needs a special simulator profile** (the opt-in `--partner-groups-for-test-key`, which lets the ordinary test key reach the same endpoints, is not used). All credentials are the loopback simulator's, so no real secret exists.
 

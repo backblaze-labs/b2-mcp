@@ -156,7 +156,86 @@ describe("release preparation standard", () => {
     const laterReleases = readdirSync(join(root, ".changes"))
       .filter((name) => /^v[\d.]+\.md$/.test(name) && !historical.has(name))
       .flatMap((name) => changeEntries(readFileSync(join(root, ".changes", name), "utf8")));
+    // These per-PR dependency entries were collapsed into one net v0.2.3 entry.
+    const superseded = [
+      "Consolidated the open Dependabot updates",
+      "Bumped the AWS SDK group",
+      "Bumped `@modelcontextprotocol/server` `2.0.0` → `2.2.0`",
+      "Bumped dev and build tooling",
+      "Patched transitive dev-toolchain advisories", // reworded: retired exception dropped
+      "`s3_copy_object` with `REPLACE`", // reworded: put_object also permits omitted contentType
+    ];
+    // The skip list above must not let these consolidated entries be deleted.
+    const net = laterReleases.find((entry) =>
+      entry.body.startsWith("Net dependency changes since v0.2.2"),
+    );
+    expect(net, "consolidated dependency entry").toBeDefined();
+    for (const text of [
+      "`@modelcontextprotocol/server` `2.0.0` → `2.4.0`",
+      "`zod` `4.5.4` → `4.6.7`",
+      "`3.1125.0` → `3.1156.0`",
+      "`@smithy/types`",
+    ]) {
+      expect(net?.body, `consolidated dependency entry mentions ${text}`).toContain(text);
+    }
+    expect(
+      laterReleases.some(
+        (entry) =>
+          entry.kind === "Fixed" &&
+          entry.body.startsWith("`s3_copy_object` with `REPLACE`") &&
+          entry.body.includes("is still permitted on `s3_copy_object`"),
+      ),
+      "reworded copy content-type entry",
+    ).toBe(true);
+    expect(
+      laterReleases.some(
+        (entry) =>
+          entry.kind === "Security" &&
+          entry.body.includes("GHSA-6qxp-vccf-f47h") &&
+          entry.body.includes("`2.0.0` → `2.4.0`"),
+      ),
+      "Security advisory entry",
+    ).toBe(true);
+    for (const [kind, prefix, required] of [
+      [
+        "Security",
+        "Patched transitive dev-toolchain advisories",
+        [
+          "`cross-spawn`",
+          "7.1.2",
+          "#640",
+          "`tools/mutation`",
+          "`brace-expansion`",
+          "`proxy-addr`",
+          "`smol-toml`",
+          "`source-map-js`",
+          "`sharp`",
+          "root",
+          "`deploy/customer-hosted`",
+          "#481",
+        ],
+      ],
+      [
+        "Changed",
+        "**Breaking:** Presigned uploads now bind",
+        [
+          "Content-Type",
+          "`curl -T`",
+          "Results include `requiredHeaders`; send them exactly as returned.",
+          "#567",
+        ],
+      ],
+      ["Changed", "Tool input is now capped", ["10,000 elements", "3,332", "3,333", "#525"]],
+    ] as const) {
+      const entry = laterReleases.find(
+        (item) => item.kind === kind && item.body.startsWith(prefix),
+      );
+      expect(entry, prefix).toBeDefined();
+      for (const text of required)
+        expect(entry?.body.toLowerCase(), prefix).toContain(text.toLowerCase());
+    }
     for (const entry of pending) {
+      if (superseded.some((prefix) => entry.body.startsWith(prefix))) continue;
       expect(
         [...fragments, ...laterReleases].filter(
           (candidate) => candidate.kind === entry.kind && candidate.body === entry.body,

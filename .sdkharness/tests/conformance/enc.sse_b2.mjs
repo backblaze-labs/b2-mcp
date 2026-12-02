@@ -7,18 +7,18 @@
 // encryption on encrypts what is uploaded into it, or copied into it, from then on, and not the files
 // that were already there; encryption is transparent to a reader. The effect asserted is the one a
 // caller sees on the stored object: the `serverSideEncryption` s3_head_object reports.
-// Measured against real B2 on 2026-10-13 (b2-simulator PR 42, ledger F-111): every object B2 stores is
+// Measured against real B2 on 2026-10-13: every object B2 stores is
 // encrypted with SSE-B2, so HEAD, GET, put, copy and multipart answers carry
 // `x-amz-server-side-encryption: AES256` whether or not the request asked for it, and in a bucket with
 // or without a default mode. A check can therefore not tell a file stored before a default was turned
 // on from one stored after it by the header; what the default mode adds is its own listing
 // (`defaultServerSideEncryption`), asserted below. Needs the simulator that reports AES256 on every
-// object (b2-simulator 3907358 or later); an older build leaves the header off a plain upload.
-// Measured against real B2 on 2026-10-14 (b2-simulator PR 43, ledger F-11): a bucket created with no
+// object; an older build leaves the header off a plain upload.
+// Measured against real B2 on 2026-10-14: a bucket created with no
 // `defaultServerSideEncryption` is listed with `{mode: "SSE-B2", algorithm: "AES256"}`, as the b2_create_bucket
 // page says ("If this field is omitted, the bucket uses SSE-B2 with AES256"). Accounts observed in
 // 2026-09 listed `null` there; the simulator keeps that behaviour behind `--default-encryption none`, which
-// this check does not use. Needs b2-simulator 64f038e or later.
+// this check does not use. Needs a simulator build that lists this default.
 // https://www.backblaze.com/apidocs/s3-put-object https://www.backblaze.com/apidocs/s3-copy-object
 // https://www.backblaze.com/docs/cloud-storage-server-side-encryption
 // https://www.backblaze.com/apidocs/b2-update-bucket

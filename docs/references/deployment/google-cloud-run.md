@@ -115,9 +115,9 @@ Use the shared security contract first:
 
 ## Verification Record
 
-- Last verified: 2026-09-29
-- Repository baseline commit: `74f2e5a`
-- Package version: `0.2.2`
+- Last verified: 2026-12-01
+- Repository baseline commit: `6dfe339`
+- Package version: `0.2.3`
 - MCP revision: 2026-07-28
 - Runtime: Cloud Run container
 - Documentation owner: Gonza
