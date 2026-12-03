@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "testing_types": [
+    {
+      "testing_type": "unit_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "unit-coverage-matrix"
+        }
+      ],
+      "coverage_reports": [
+        {
+          "path": "coverage-summary.json",
+          "format": "istanbul-summary"
+        }
+      ]
+    },
+    {
+      "testing_type": "contract_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "mcp-contract"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "system_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "protocol-transport"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "slow-lifecycle"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "runtime_smoke_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "package-install-smoke"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "reliability_resilience_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "reliability-resilience"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "observability_operability_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "observability-logging"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "compatibility_testing",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "cross-platform-minimum-matrix"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "runtime-engine-floor"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "build_verification",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "vercel-build-output"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "container-image"
+        }
+      ],
+      "coverage_reports": []
+    },
+    {
+      "testing_type": "static_security_analysis",
+      "declarations": [
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "production-dependency-audit-matrix"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "codeql-workflow-security"
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "job": "zizmor-online-scan"
+        }
+      ],
+      "coverage_reports": []
+    }
+  ]
+}
