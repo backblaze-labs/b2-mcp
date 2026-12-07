@@ -79,8 +79,13 @@ export function createVercelNodeHandler(route: FetchRoute): VercelNodeHandler {
     } catch (error) {
       logVercelHandlerFailure(req, res, abortController.signal, error);
       if (!res.headersSent) {
-        res.writeHead(500, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ error: "Internal server error" }));
+        await writeWebResponse(
+          Response.json({ error: "Internal server error" }, { status: 500 }),
+          res,
+          abortController.signal,
+        ).catch(() => {
+          if (!res.destroyed) res.destroy();
+        });
       } else if (!res.destroyed) {
         res.destroy();
       }

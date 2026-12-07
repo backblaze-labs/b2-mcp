@@ -24,6 +24,7 @@ import {
   type OAuthResourceServerConfig,
 } from "./oauth-resource-server.js";
 import { allowRequest } from "./utils/rate-limiter.js";
+import { hardenResponse } from "./utils/response-hardening.js";
 import { sanitizeText } from "./utils/secret-sanitizer.js";
 import { readCappedBodyBytes } from "./utils/http-body-limit.js";
 
@@ -395,10 +396,10 @@ export function createServerlessAdapterRuntime<Context extends ServerlessMcpFetc
   }
 
   return {
-    mcpFetch,
-    healthFetch,
-    protectedResourceMetadataFetch,
-    authorizationServerMetadataFetch,
+    mcpFetch: async (request, context) => hardenResponse(await mcpFetch(request, context)),
+    healthFetch: async (request) => hardenResponse(await healthFetch(request)),
+    protectedResourceMetadataFetch: () => hardenResponse(protectedResourceMetadataFetch()),
+    authorizationServerMetadataFetch: () => hardenResponse(authorizationServerMetadataFetch()),
     closeForTests,
   };
 }

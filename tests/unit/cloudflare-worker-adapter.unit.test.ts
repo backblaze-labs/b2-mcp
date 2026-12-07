@@ -130,6 +130,18 @@ describe("Cloudflare Worker adapter", () => {
     expect(response.status).toBe(200);
     expect(body).toMatchObject({ resource: "https://mcp.example.com/mcp" });
     expect(JSON.stringify(body)).not.toContain("app-secret");
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+
+  it("hardens the unknown-path 404", async () => {
+    const response = await cloudflareWorkerFetch(
+      new Request("https://mcp.example.com/anything"),
+      cloudflareEnv(),
+    );
+
+    expect(response.status).toBe(404);
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("content-security-policy")).toContain("form-action 'none'");
   });
 
   it("serves modern discovery through the Worker adapter", async () => {
