@@ -11,6 +11,7 @@ import {
   type ServerlessMcpFetchContext,
 } from "../../src/serverless-adapter-runtime.js";
 import type { OAuthResourceServerConfig } from "../../src/oauth-resource-server.js";
+import { hardenResponse } from "../../src/utils/response-hardening.js";
 import { sanitizeForMcpOutput, sanitizeText } from "../../src/utils/secret-sanitizer.js";
 
 const ALLOW_HEADER_MODE_FLAG = "B2_CLOUDFLARE_ALLOW_HEADER_CREDENTIAL_MODE";
@@ -225,7 +226,7 @@ export async function cloudflareWorkerFetch(
   if (url.pathname === "/.well-known/oauth-authorization-server") {
     return cloudflareAuthorizationServerMetadataFetch();
   }
-  return jsonResponse(404, { error: "Not found" });
+  return hardenResponse(jsonResponse(404, { error: "Not found" }));
 }
 
 export function closeCloudflareMcpHandlerForTests(): Promise<void> {

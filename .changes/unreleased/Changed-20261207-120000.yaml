@@ -1,0 +1,4 @@
+kind: Changed
+body: |-
+  Apply consistent default response headers across the HTTP transports.
+time: 2026-12-07T12:00:00Z

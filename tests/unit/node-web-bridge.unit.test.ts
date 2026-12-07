@@ -83,6 +83,98 @@ describe("Node Web bridge", () => {
     expect(res.end).toHaveBeenCalledTimes(1);
   });
 
+  describe("response header hardening", () => {
+    async function writtenHeaders(response: Response): Promise<http.OutgoingHttpHeaders> {
+      const res = new FakeServerResponse();
+      await writeWebResponse(
+        response,
+        res as unknown as http.ServerResponse,
+        new AbortController().signal,
+      );
+      return res.headers;
+    }
+
+    it("adds nosniff and a restrictive CSP to JSON responses", async () => {
+      const headers = await writtenHeaders(
+        new Response("{}", { headers: { "Content-Type": "application/json" } }),
+      );
+
+      expect(headers["x-content-type-options"]).toBe("nosniff");
+      expect(headers["content-security-policy"]).toBe(
+        "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      );
+      expect(headers["content-type"]).toBe("application/json");
+    });
+
+    it("keeps a CSP chosen by the route", async () => {
+      const headers = await writtenHeaders(
+        new Response("{}", {
+          headers: { "Content-Type": "application/json", "Content-Security-Policy": "sandbox" },
+        }),
+      );
+
+      expect(headers["content-security-policy"]).toBe("sandbox");
+    });
+
+    it.each(["text/html", "text/html; charset=utf-8", "TEXT/HTML", "application/xhtml+xml"])(
+      "downgrades %s to plain text",
+      async (type) => {
+        const headers = await writtenHeaders(
+          new Response("<script>alert(1)</script>", { headers: { "Content-Type": type } }),
+        );
+
+        expect(headers["content-type"]).toBe("text/plain; charset=utf-8");
+        expect(headers["x-content-type-options"]).toBe("nosniff");
+      },
+    );
+
+    it.each([
+      "application/json, text/html",
+      "text/html, application/json",
+      "application/json; charset=utf-8,  TEXT/HTML ; charset=utf-8",
+    ])("downgrades the multi-valued content type %s", async (type) => {
+      const headers = new Headers();
+      for (const value of type.split(",")) headers.append("Content-Type", value);
+      const written = await writtenHeaders(new Response("<form></form>", { headers }));
+
+      expect(written["content-type"]).toBe("text/plain; charset=utf-8");
+    });
+
+    it.each(["image/svg+xml", "text/xml", "application/xml"])(
+      "downgrades %s to plain text",
+      async (type) => {
+        const headers = await writtenHeaders(
+          new Response("<svg/>", { headers: { "Content-Type": type } }),
+        );
+
+        expect(headers["content-type"]).toBe("text/plain; charset=utf-8");
+      },
+    );
+
+    it("labels a streamed body with no content type as plain text", async () => {
+      const headers = await writtenHeaders(new Response(textStream(["{}"])));
+
+      expect(headers["content-type"]).toBe("text/plain; charset=utf-8");
+    });
+
+    it("does not invent a content type for a bodyless response", async () => {
+      const headers = await writtenHeaders(new Response(null, { status: 204 }));
+
+      expect(headers["content-type"]).toBeUndefined();
+      expect(headers["x-content-type-options"]).toBe("nosniff");
+    });
+
+    it("leaves event streams untouched apart from the security headers", async () => {
+      const headers = await writtenHeaders(
+        new Response(textStream(["data: x\n\n"]), {
+          headers: { "Content-Type": "text/event-stream" },
+        }),
+      );
+
+      expect(headers["content-type"]).toBe("text/event-stream");
+    });
+  });
+
   it("cancels the upstream response body when the client aborts", async () => {
     let cancelled = false;
     const res = new FakeServerResponse();
@@ -121,6 +213,8 @@ describe("Node Web bridge", () => {
     await handler(fakeRequest(), res as unknown as http.ServerResponse);
 
     expect(res.statusCode).toBe(500);
+    expect(res.headers?.["x-content-type-options"]).toBe("nosniff");
+    expect(res.headers?.["content-security-policy"]).toContain("form-action 'none'");
     expect(warn).toHaveBeenCalledWith(
       expect.objectContaining({
         method: "GET",

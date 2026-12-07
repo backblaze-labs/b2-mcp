@@ -5,6 +5,7 @@
  */
 import * as http from "http";
 import { Readable } from "stream";
+import { hardenResponseHeaders } from "./response-hardening.js";
 
 /**
  * Helpers for translating between Node HTTP primitives and Fetch API objects.
@@ -179,7 +180,7 @@ export async function writeWebResponse(
   res: http.ServerResponse,
   signal: AbortSignal,
 ): Promise<void> {
-  res.writeHead(response.status, headersFromWeb(response.headers));
+  res.writeHead(response.status, headersFromWeb(hardenResponseHeaders(response)));
 
   if (response.body !== null) {
     const reader = response.body.getReader();

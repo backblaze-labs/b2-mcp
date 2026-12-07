@@ -44,6 +44,7 @@ import { MAX_MCP_BODY_BYTES, readCappedBodyBytes } from "./utils/http-body-limit
 import { logger } from "./utils/logger.js";
 import { allowRequest, sweepIdleBuckets } from "./utils/rate-limiter.js";
 import { safeErrorText, webRequestSecrets } from "./utils/secret-sanitizer.js";
+import { hardenResponse } from "./utils/response-hardening.js";
 import { VERSION } from "./version.js";
 
 const IDLE_SWEEP_INTERVAL_MS = 60 * 1000;
@@ -1243,5 +1244,10 @@ export function createB2McpFetchHandler(options: HttpPipelineOptions = {}): B2Mc
     closeMcpHandler();
   }
 
-  return { sessions, fetch, drain, close };
+  return {
+    sessions,
+    fetch: async (request, context) => hardenResponse(await fetch(request, context)),
+    drain,
+    close,
+  };
 }

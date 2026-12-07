@@ -39,6 +39,7 @@
     "src/utils/logger.ts",
     "src/utils/named-error.ts",
     "src/utils/node-web-bridge.ts",
+    "src/utils/response-hardening.ts",
     "src/utils/payload.ts",
     "src/utils/rate-limiter.ts",
     "src/utils/result-serializer.ts",
