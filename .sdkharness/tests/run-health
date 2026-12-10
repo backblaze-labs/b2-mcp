@@ -21,6 +21,6 @@ command -v node >/dev/null 2>&1 || { result SKIP 'missing-runtime: no node on PA
 
 # The server reaches the simulator only through the test-only endpoint override: a fixture
 # host the simulator certificate names, resolved to 127.0.0.1 inside the server process.
-export SDKHARNESS_FIXTURE_HOST=b2-simulator-loopback.backblaze.net
+export SDKHARNESS_FIXTURE_HOST=b2-simulator.localhost
 export SDKHARNESS_REALM="https://$SDKHARNESS_FIXTURE_HOST:$port"
 exec node "$HERE/health/golden-path.mjs"
