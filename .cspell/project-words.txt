@@ -118,3 +118,4 @@ pnpmfile
 misroutes
 repost
 triaging
+pytest
