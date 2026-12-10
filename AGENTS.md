@@ -46,6 +46,7 @@ More commands, live-test env vars and TypeDoc rules: `docs/TESTING.md`
   path goes through the secret sanitizer.
 - A Changie fragment (`changie new`) for every user-visible change; never
   edit `CHANGELOG.md` by hand (`CONTRIBUTING.md`, Changelog entries).
+- Release security or bug-fix patches alone before any breaking change; see `RELEASE.md`.
 - Commits: one line, under 72 characters, Conventional Commit prefix
   (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `ci:`, `build:`, `perf:`,
   `refactor:`). No `Co-Authored-By` or AI attribution in commits or PRs.
