@@ -26,6 +26,8 @@ removes it.
 - Do not publish a GitHub release without a matching changelog section, tag, and
   package version.
 
+A security or bug-fix patch never ships bundled with a breaking change. If both are ready, cut the patch release first and alone; the breaking change follows in its own release.
+
 ## Release Milestones
 
 - The release owner creates or selects an open `vX.Y.Z` milestone for the next

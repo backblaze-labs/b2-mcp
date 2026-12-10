@@ -13,6 +13,8 @@ package is published to npm as `@backblaze-labs/b2-mcp`; see
 The package and release support policy is maintained in
 [`RELEASE.md`](RELEASE.md#package-and-release-support-policy).
 
+Per the release process, a security fix ships as its own release and is never combined with a breaking change — see [RELEASE.md](RELEASE.md).
+
 ## Reporting a Vulnerability
 
 **Do not file a public GitHub issue for a security vulnerability.**
