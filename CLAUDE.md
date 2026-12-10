@@ -6,4 +6,4 @@ Repository agent guidance is maintained as a single source of truth that both Cl
 
 @AGENTS.md
 
-- Release security or bug-fix patches alone before any breaking change; see `RELEASE.md`.
+- Follow the patch-release isolation rule in `AGENTS.md` and `RELEASE.md`.
