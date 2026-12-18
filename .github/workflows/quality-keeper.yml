@@ -118,6 +118,7 @@ jobs:
           path: artifacts
       - name: Mint QK reporting token
         id: app-token
+        continue-on-error: true
         # actions/create-github-app-token v3.3.0, reviewed 2026-11-17.
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
@@ -126,9 +127,9 @@ jobs:
           permission-pull-requests: write
       - name: Publish one advisory report
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
           EXPECTED_REPO: ${{ github.repository }}
-          EXPECTED_AUTHOR: ${{ steps.app-token.outputs.app-slug }}[bot]
+          EXPECTED_AUTHOR: ${{ steps.app-token.outputs.app-slug && format('{0}[bot]', steps.app-token.outputs.app-slug) || 'github-actions[bot]' }}
           ISSUE_URL: ${{ github.event.pull_request.html_url }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
