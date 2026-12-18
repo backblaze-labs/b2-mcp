@@ -3,9 +3,9 @@
   "name": "io.github.backblaze-labs/b2-mcp",
   "title": "Backblaze B2 MCP Server",
   "description": "Official Backblaze B2 MCP server for buckets, files, keys, Object Lock, and S3 storage.",
-  "websiteUrl": "https://github.com/backblaze-labs/b2-mcp#readme",
+  "websiteUrl": "https://github.com/Backblaze/b2-mcp#readme",
   "repository": {
-    "url": "https://github.com/backblaze-labs/b2-mcp",
+    "url": "https://github.com/Backblaze/b2-mcp",
     "source": "github",
     "id": "1241092911"
   },

@@ -175,7 +175,7 @@ jobs:
             "schemaVersion": 1,
             "issue": {
               "number": 194,
-              "url": "https://github.com/backblaze-labs/b2-mcp/issues/194",
+              "url": "https://github.com/Backblaze/b2-mcp/issues/194",
               "title": "[b2-mcp] Publish live B2 isolation and cleanup evidence"
             },
             "generatedAt": "${generated_at}",
@@ -370,7 +370,7 @@ jobs:
             "schemaVersion": 1,
             "issue": {
               "number": 194,
-              "url": "https://github.com/backblaze-labs/b2-mcp/issues/194",
+              "url": "https://github.com/Backblaze/b2-mcp/issues/194",
               "title": "[b2-mcp] Publish live B2 isolation and cleanup evidence"
             },
             "generatedAt": "${generated_at}",

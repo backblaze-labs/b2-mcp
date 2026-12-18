@@ -29,7 +29,7 @@ describe("local performance baseline", () => {
 
     expect(config.mode).toBe("advisory");
     expect(config.issue.number).toBe(199);
-    expect(config.issue.url).toBe("https://github.com/backblaze-labs/b2-mcp/issues/199");
+    expect(config.issue.url).toBe("https://github.com/Backblaze/b2-mcp/issues/199");
     expect(config.measurementPlan.localOnly).toBe(true);
     expect(config.measurementPlan.usesRealB2Credentials).toBe(false);
     expect(config.reviewedBaseline.toolProfiles).toEqual([

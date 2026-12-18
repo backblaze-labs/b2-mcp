@@ -1,7 +1,7 @@
 # Phase 1 Scope and Contract Decisions
 
-- Issues: [#55](https://github.com/backblaze-labs/b2-mcp/issues/55),
-  [#71](https://github.com/backblaze-labs/b2-mcp/issues/71)
+- Issues: [#55](https://github.com/Backblaze/b2-mcp/issues/55),
+  [#71](https://github.com/Backblaze/b2-mcp/issues/71)
 - Planning IDs: `P1-00`, `P1-SDK-01`
 - Milestone: `v0.1.0`
 
@@ -13,7 +13,7 @@ source of truth until it is superseded by another approved decision record.
 ## Phase 1 Product Scope
 
 Phase 1 is a customer-hosted, open source MCP server for Backblaze B2 Cloud
-Storage. It is published from `backblaze-labs/b2-mcp`, runs on Node.js, and
+Storage. It is published from `Backblaze/b2-mcp`, runs on Node.js, and
 supports local and customer-operated hosted deployments.
 
 In scope for Phase 1:
@@ -659,18 +659,18 @@ The Phase 1 tool contract must satisfy these requirements directly:
 
 The tracker issues that should consume this decision include:
 
-- [#49](https://github.com/backblaze-labs/b2-mcp/issues/49) for deterministic
+- [#49](https://github.com/Backblaze/b2-mcp/issues/49) for deterministic
   tool contract fixtures. #49 must freeze the post-SDK-migration surface, not
   inherited direct B2 HTTP behavior.
-- [#71](https://github.com/backblaze-labs/b2-mcp/issues/71) for the official
+- [#71](https://github.com/Backblaze/b2-mcp/issues/71) for the official
   SDK adoption and MCP tool parity contract.
-- [#57](https://github.com/backblaze-labs/b2-mcp/issues/57) for credential
+- [#57](https://github.com/Backblaze/b2-mcp/issues/57) for credential
   providers.
-- [#58](https://github.com/backblaze-labs/b2-mcp/issues/58) for durable-secret
+- [#58](https://github.com/Backblaze/b2-mcp/issues/58) for durable-secret
   output policy.
-- [#59](https://github.com/backblaze-labs/b2-mcp/issues/59) for MCP
+- [#59](https://github.com/Backblaze/b2-mcp/issues/59) for MCP
   `2026-07-28` and 2025-era fallback serving.
-- [#64](https://github.com/backblaze-labs/b2-mcp/issues/64) for package and
+- [#64](https://github.com/Backblaze/b2-mcp/issues/64) for package and
   release automation.
 
 These links are provenance, not the normative contract. The normative

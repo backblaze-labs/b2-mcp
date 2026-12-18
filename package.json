@@ -20,12 +20,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/backblaze-labs/b2-mcp.git"
+    "url": "git+https://github.com/Backblaze/b2-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/backblaze-labs/b2-mcp/issues"
+    "url": "https://github.com/Backblaze/b2-mcp/issues"
   },
-  "homepage": "https://github.com/backblaze-labs/b2-mcp#readme",
+  "homepage": "https://github.com/Backblaze/b2-mcp#readme",
   "scripts": {
     "clean": "rm -rf dist",
     "build": "pnpm run clean && tsc",

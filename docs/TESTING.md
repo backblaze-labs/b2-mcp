@@ -83,7 +83,7 @@ timeouts.
 ## Advisory Local Performance Baseline
 
 Issue
-[#199](https://github.com/backblaze-labs/b2-mcp/issues/199) tracks the local
+[#199](https://github.com/Backblaze/b2-mcp/issues/199) tracks the local
 performance regression baseline. It is advisory first and is not part of
 `pnpm run verify` until repeated main-branch runs prove the budgets stable.
 
@@ -122,7 +122,7 @@ form to promote into CI.
 
 ## Advisory Mutation Testing
 
-Issue [#397](https://github.com/backblaze-labs/b2-mcp/issues/397) tracks
+Issue [#397](https://github.com/Backblaze/b2-mcp/issues/397) tracks
 advisory [StrykerJS](https://stryker-mutator.io/) mutation testing. High
 line/branch coverage does not prove the tests *assert* the right behavior;
 mutation testing does, by breaking the source and checking that a test fails.

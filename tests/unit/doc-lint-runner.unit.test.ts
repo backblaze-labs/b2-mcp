@@ -139,7 +139,7 @@ describe("doc lint runner", () => {
     expect(
       credentialFindingsFromGitConfigText(
         [
-          "file:.git/config\tremote.origin.url=https://github.com/backblaze-labs/b2-mcp.git",
+          "file:.git/config\tremote.origin.url=https://github.com/Backblaze/b2-mcp.git",
           "file:.git/config\thttp.https://github.com/.extraheader=AUTHORIZATION: basic abc",
           "file:.git/config\tremote.bad.url=https://x-access-token:ghp_example@github.com/o/r.git",
         ].join("\n"),
@@ -152,7 +152,7 @@ describe("doc lint runner", () => {
 
     expect(
       credentialFindingsFromGitConfigText(
-        "file:.git/config\tremote.origin.url=https://github.com/backblaze-labs/b2-mcp.git",
+        "file:.git/config\tremote.origin.url=https://github.com/Backblaze/b2-mcp.git",
       ),
     ).toEqual([]);
   });

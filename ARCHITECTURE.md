@@ -8,7 +8,7 @@ enough to affect implementation, contract tests, packaging, and release review.
 The official Backblaze TypeScript SDK is the required integration boundary for
 B2 behavior. The reviewed adoption contract is
 [`docs/design-docs/sdk-adoption-contract.md`](docs/design-docs/sdk-adoption-contract.md), which is normative for
-issue [#71](https://github.com/backblaze-labs/b2-mcp/issues/71).
+issue [#71](https://github.com/Backblaze/b2-mcp/issues/71).
 
 Direct B2 HTTP calls are not allowed in runtime code. AWS SDK calls to B2's
 S3-compatible endpoint are the permanent S3 data-plane implementation and must

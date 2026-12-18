@@ -165,7 +165,7 @@ exists. For the first public package only:
 
 2. Revoke any bootstrap credential or end the interactive npm session, then
    configure trusted publishing for
-   `backblaze-labs/b2-mcp/.github/workflows/publish.yml` and the
+   `Backblaze/b2-mcp/.github/workflows/publish.yml` and the
    `npm-publish` GitHub environment.
 3. Deprecate the bootstrap version with a note that it is a reserved package
    bootstrap and is not supported for installation.

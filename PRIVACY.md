@@ -3,7 +3,7 @@
 Effective date: September 2, 2026
 
 This policy covers the `@backblaze-labs/b2-mcp` server software published from
-the [backblaze-labs/b2-mcp](https://github.com/backblaze-labs/b2-mcp)
+the [Backblaze/b2-mcp](https://github.com/Backblaze/b2-mcp)
 repository. The software runs either locally for a user over stdio or in a
 self-hosted Streamable HTTP deployment operated by the user or their
 organization. Backblaze Labs publishes the software, source code, npm package,
@@ -165,7 +165,7 @@ through b2-mcp.
 
 For private security reports, use the process in [SECURITY.md](SECURITY.md).
 For non-sensitive privacy questions about this project, open a GitHub issue at
-[backblaze-labs/b2-mcp](https://github.com/backblaze-labs/b2-mcp/issues).
+[Backblaze/b2-mcp](https://github.com/Backblaze/b2-mcp/issues).
 
 ## Changes To This Policy
 

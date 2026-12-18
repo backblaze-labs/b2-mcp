@@ -3,7 +3,7 @@
 Author: Gonza (`@goanpeca`). Status: accepted (decision record; waiting on the trigger below).
 Moved from `docs/exec-plans/active/` when the repository adopted the `intent/` layout (#528).
 
-Issue: [#114](https://github.com/backblaze-labs/b2-mcp/issues/114)
+Issue: [#114](https://github.com/Backblaze/b2-mcp/issues/114)
 
 This record captures the feasibility audit for moving b2-mcp from the
 TypeScript 6.0 transition line to the native TypeScript 7 compiler.

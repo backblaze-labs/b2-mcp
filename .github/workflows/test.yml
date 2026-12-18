@@ -1035,7 +1035,7 @@ jobs:
           | Vercel build output | Real Vercel build plus leak scan |
           | Cloudflare Worker adapter budget | Uploaded as cloudflare-worker-bundle artifact path |
           | Container image | Docker build plus HTTP health/readiness smoke |
-          | Required issue | backblaze-labs/b2-mcp#50 |
+          | Required issue | Backblaze/b2-mcp#50 |
           SUMMARY
 
   mark-green:

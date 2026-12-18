@@ -264,7 +264,7 @@ function runPublishWithFakes(
       DOCKER_AUTH_CONFIG: "registry-auth",
       GHCR_TOKEN: "ghcr-token",
       GITHUB_ACTOR: "goanpeca",
-      GITHUB_REPOSITORY: "backblaze-labs/b2-mcp",
+      GITHUB_REPOSITORY: "Backblaze/b2-mcp",
       GITHUB_SERVER_URL: "https://github.com",
       GITHUB_TOKEN: "github-token",
       NPM_TOKEN: "npm-token",

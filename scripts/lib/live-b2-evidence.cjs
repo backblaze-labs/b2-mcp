@@ -13,7 +13,7 @@ const LIVE_B2_EVIDENCE_STATUSES = Object.freeze([
 
 const ISSUE_194 = Object.freeze({
   number: 194,
-  url: "https://github.com/backblaze-labs/b2-mcp/issues/194",
+  url: "https://github.com/Backblaze/b2-mcp/issues/194",
   title: "[b2-mcp] Publish live B2 isolation and cleanup evidence",
 });
 

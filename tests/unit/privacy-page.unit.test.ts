@@ -160,7 +160,7 @@ describe("privacy page generator", () => {
       '<p><a href="https://example.com" title="legal">Policy</a></p>',
     );
     expect(renderMarkdown("[Runbook](docs/DISCOVERABILITY.md)")).toBe(
-      '<p><a href="https://github.com/backblaze-labs/b2-mcp/blob/main/docs/DISCOVERABILITY.md">Runbook</a></p>',
+      '<p><a href="https://github.com/Backblaze/b2-mcp/blob/main/docs/DISCOVERABILITY.md">Runbook</a></p>',
     );
   });
 

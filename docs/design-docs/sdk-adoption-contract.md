@@ -1,16 +1,16 @@
 # Official B2 SDK Adoption and Tool Parity Contract
 
-Issue: [#71](https://github.com/backblaze-labs/b2-mcp/issues/71)
+Issue: [#71](https://github.com/Backblaze/b2-mcp/issues/71)
 Planning ID: `P1-SDK-01`
 Reviewed SDK: `@backblaze-labs/b2-sdk@0.4.0` from npm, verified 2026-09-01
 Target MCP revision: `2026-07-28`
 
 This record supersedes the implementation allowance in
-[#55](https://github.com/backblaze-labs/b2-mcp/issues/55) that treated direct B2
+[#55](https://github.com/Backblaze/b2-mcp/issues/55) that treated direct B2
 HTTP calls as acceptable Phase 1 architecture. The official Backblaze TypeScript
 SDK is the required native B2 integration boundary for Phase 1 migration and
 for the public MCP tool contract freeze. Issue
-[#126](https://github.com/backblaze-labs/b2-mcp/issues/126) makes the AWS SDK
+[#126](https://github.com/Backblaze/b2-mcp/issues/126) makes the AWS SDK
 the permanent S3-compatible data-plane boundary for `s3_*` tools, configured
 through the SDK `/s3` helper.
 
@@ -61,7 +61,7 @@ through the SDK `/s3` helper.
 
 ### Release-Age Exception For `@backblaze-labs/b2-sdk@0.4.0`
 
-Issue [#344](https://github.com/backblaze-labs/b2-mcp/issues/344) requires
+Issue [#344](https://github.com/Backblaze/b2-mcp/issues/344) requires
 `@backblaze-labs/b2-sdk@0.4.0`, and that exact npm version was published at
 `2026-09-01T18:50:49.255Z`, inside the repository minimum-release-age window at
 the time of adoption. The root and customer-hosted workspaces carry a temporary
@@ -100,7 +100,7 @@ Exception evidence:
 ## S3 Tool-Name Decision
 
 The public `s3_*` names are compatibility names for B2's S3-compatible endpoint.
-Issue [#126](https://github.com/backblaze-labs/b2-mcp/issues/126) makes the
+Issue [#126](https://github.com/Backblaze/b2-mcp/issues/126) makes the
 repository-owned AWS S3 peer adapter the permanent implementation boundary for
 retained S3 data-plane tools, with endpoint and credential configuration derived
 through the documented `@backblaze-labs/b2-sdk/s3` helper. Native `b2_*` tools
@@ -254,8 +254,8 @@ access follows the destination bucket policy.
 
 ## Partner Groups Lifecycle Coverage Decision
 
-Glama's Server Coherence review ([#360](https://github.com/backblaze-labs/b2-mcp/issues/360),
-tracked by [#366](https://github.com/backblaze-labs/b2-mcp/issues/366)) flagged
+Glama's Server Coherence review ([#360](https://github.com/Backblaze/b2-mcp/issues/360),
+tracked by [#366](https://github.com/Backblaze/b2-mcp/issues/366)) flagged
 that the Partner Groups surface exposes membership operations
 (`b2_list_groups`, `b2_list_group_members`, `b2_create_group_member`,
 `b2_eject_group_member`) but no create/update/delete for the Group entities
@@ -290,7 +290,7 @@ complete Partner Groups tool coverage.
 
 ## Release Gate For #49
 
-[#49](https://github.com/backblaze-labs/b2-mcp/issues/49) must not freeze tool
+[#49](https://github.com/Backblaze/b2-mcp/issues/49) must not freeze tool
 names, descriptions, schemas, capability maps, response fixtures, or profile
 hashes until this matrix and the SDK implementation issues it creates are
 complete. The frozen contract must identify the resolved

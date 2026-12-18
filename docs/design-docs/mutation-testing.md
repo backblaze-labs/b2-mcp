@@ -1,6 +1,6 @@
 # Mutation testing (advisory)
 
-Owner: Quality Keeper (QK). Tracking issue: [#397](https://github.com/backblaze-labs/b2-mcp/issues/397).
+Owner: Quality Keeper (QK). Tracking issue: [#397](https://github.com/Backblaze/b2-mcp/issues/397).
 
 ## Why
 

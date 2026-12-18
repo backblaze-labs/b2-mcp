@@ -1,7 +1,7 @@
 {
   "author": "Backblaze",
   "description": "Official Backblaze B2 MCP server for buckets, files, keys, Object Lock, and S3 storage.",
-  "homepage": "https://github.com/backblaze-labs/b2-mcp#readme",
+  "homepage": "https://github.com/Backblaze/b2-mcp#readme",
   "identifier": "backblaze-labs-b2-mcp",
   "name": "Backblaze B2 MCP Server",
   "prompts": [

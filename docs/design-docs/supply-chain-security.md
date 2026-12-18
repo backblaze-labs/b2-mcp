@@ -131,7 +131,7 @@ When reviewing historical or downloaded workflow artifacts, expand them first
 and scan the extracted directory:
 
 ```bash
-gh run download --repo backblaze-labs/b2-mcp --dir /tmp/b2-mcp-artifacts
+gh run download --repo Backblaze/b2-mcp --dir /tmp/b2-mcp-artifacts
 pnpm run audit:supply-chain:denylist --artifacts-dir /tmp/b2-mcp-artifacts
 ```
 
@@ -190,7 +190,7 @@ newer release.
 The only repository workflow allowed to publish npm packages is
 [`.github/workflows/publish.yml`](../../.github/workflows/publish.yml). It:
 
-- runs only in the canonical `backblaze-labs/b2-mcp` repository;
+- runs only in the canonical `Backblaze/b2-mcp` repository;
 - pins every marketplace action to a reviewed commit SHA;
 - starts from a successful unprivileged `Release Tag Request` workflow for
   `vMAJOR.MINOR.PATCH[-prerelease]` tag pushes or from an explicit manual

@@ -273,7 +273,7 @@ Profile hash: `093ff20c7699910e30beb33f1d75186e5e1b2ac371ebc2f7f98ba13f4067d37d`
 
 # MCP Prompt Profiles
 
-Prompt contract issue: [#166](https://github.com/backblaze-labs/b2-mcp/issues/166)
+Prompt contract issue: [#166](https://github.com/Backblaze/b2-mcp/issues/166)
 
 MCP workflow prompts are off by default. Set `B2_ENABLE_MCP_PROMPTS=true` to enable them once every replica runs prompt-capable code. The flag gates handler registration and `prompts/list` advertisement together, so flip it atomically across the fleet (or use sticky routing) rather than as a decoupled two-phase rollout: a mixed flag state could advertise prompts on one replica while a sibling still lacks a `prompts/get` handler. These generated fixtures pin the prompt surface when enabled.
 

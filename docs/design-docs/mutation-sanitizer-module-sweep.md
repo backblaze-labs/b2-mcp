@@ -1,6 +1,6 @@
 # Sanitizer module survivor sweep
 
-Date: 2026-11-23. Follow-up to [#397](https://github.com/backblaze-labs/b2-mcp/issues/397) (mutation testing).
+Date: 2026-11-23. Follow-up to [#397](https://github.com/Backblaze/b2-mcp/issues/397) (mutation testing).
 Validation base: `69c8f35fcd3ce02c2bab40156dab456ecbc8173e` (local cumulative
 snapshot containing follow-ups awaiting required approval, not a publication
 base).
@@ -59,7 +59,7 @@ than treating the earlier classification as authoritative:
   exact matching and generic candidate validation.
 
 The existing bounded loop remains in production. The
-[performance audit](https://github.com/backblaze-labs/b2-mcp/blob/7b037410dc8ec0e478f422faedafa2af465e3102/docs/design-docs/mutation-performance-contract-followup.md) explains why its
+[performance audit](https://github.com/Backblaze/b2-mcp/blob/7b037410dc8ec0e478f422faedafa2af465e3102/docs/design-docs/mutation-performance-contract-followup.md) explains why its
 extra-work mutation does not justify an arbitrary timing gate or private call
 counter. Changing the loop solely to reduce generated survivors would conceal
 rather than solve the measurement limitation.
