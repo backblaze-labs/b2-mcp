@@ -74,9 +74,9 @@ Before publishing `v0.1.0`:
    issue or PR and approved by the release owner and security owner.
 7. Confirm `@backblaze-labs/b2-mcp` is owned by Backblaze on npm and package
    provenance is enabled before publishing or advertising npm install commands.
-8. Confirm the GHCR package `ghcr.io/backblaze-labs/b2-mcp` is public before
+8. Confirm the GHCR package `ghcr.io/backblaze/b2-mcp` is public before
    advertising Docker run commands. Cosign signatures are stored in the sibling
-   `ghcr.io/backblaze-labs/b2-mcp-signatures` repository so signature tags do
+   `ghcr.io/backblaze/b2-mcp-signatures` repository so signature tags do
    not become the package page's default pull command. On the first container
    release, if the initial push creates a private image or signature package,
    the publish job is expected to fail at the anonymous visibility gate after
@@ -127,7 +127,7 @@ Before publishing `v0.1.0`:
 ## Package And Release Support Policy
 
 The supported npm package name is `@backblaze-labs/b2-mcp`. The supported
-container image name is `ghcr.io/backblaze-labs/b2-mcp`. Published package
+container image name is `ghcr.io/backblaze/b2-mcp`. Published package
 versions and GHCR image tags are immutable release artifacts; do not overwrite
 or force-move them.
 

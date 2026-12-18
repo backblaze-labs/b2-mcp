@@ -635,7 +635,7 @@ describe("supply-chain audit policy", () => {
     expect(packageJson.scripts.version).toBe(
       "node scripts/update-server-json-version.mjs && git add server.json lhm.plugin.json mcpb/manifest.json",
     );
-    expect(packageJson.mcpName).toBe("io.github.backblaze-labs/b2-mcp");
+    expect(packageJson.mcpName).toBe("io.github.Backblaze/b2-mcp");
     expect(packageJson.scripts.prepublishOnly).toContain("pnpm run build");
     expect(packageJson.scripts.prepublishOnly).toContain("scripts/verify-release-input.mjs");
     expect(packageJson.scripts.prepublishOnly).toContain("pnpm run release:stamp");

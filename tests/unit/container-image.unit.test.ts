@@ -5,7 +5,7 @@ import { delimiter, join } from "path";
 
 const root = join(__dirname, "../..");
 const publishScriptPath = join(root, "scripts/publish-container-image.mjs");
-const registryImage = "ghcr.io/backblaze-labs/b2-mcp";
+const registryImage = "ghcr.io/backblaze/b2-mcp";
 const signatureRepo = `${registryImage}-signatures`;
 const checkoutSha = "0123456789abcdef0123456789abcdef01234567";
 const publishTag = "v0.1.3";
@@ -428,6 +428,43 @@ describe("container image policy", () => {
     expect(publishScript).toContain("refs/heads/main");
     expect(publishScript).not.toContain("refs/tags/v.*|refs/heads/main");
     expect(publishScript).not.toContain(":latest");
+  });
+
+  it("lowercases mixed-case registry image input before publishing", () => {
+    const mixedRegistryImage = "ghcr.io/Backblaze/b2-mcp";
+    const { result, state } = runPublishWithFakes(
+      {},
+      {
+        REGISTRY_IMAGE: mixedRegistryImage,
+        COSIGN_REPOSITORY: `${mixedRegistryImage}-signatures`,
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(
+      state.dockerCalls?.some((call) => call.args.includes(`${registryImage}:${publishTag}`)),
+    ).toBe(true);
+    expect(
+      state.dockerCalls?.some((call) => call.args.some((arg) => arg.includes(mixedRegistryImage))),
+    ).toBe(false);
+  });
+
+  it("lowercases mixed-case cosign signature repository input", () => {
+    const mixedSignatureRepository = "ghcr.io/Backblaze/b2-mcp-signatures";
+    const { result, state } = runPublishWithFakes(
+      {},
+      {
+        COSIGN_REPOSITORY: mixedSignatureRepository,
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(state.cosignCalls?.some((call) => call.env.COSIGN_REPOSITORY === signatureRepo)).toBe(
+      true,
+    );
+    expect(
+      state.cosignCalls?.some((call) => call.env.COSIGN_REPOSITORY === mixedSignatureRepository),
+    ).toBe(false);
   });
 
   it("rejects a cosign repository outside the required sibling package", () => {

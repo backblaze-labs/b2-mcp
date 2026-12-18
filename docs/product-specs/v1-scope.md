@@ -70,7 +70,7 @@ The canonical npm package is:
 
 The canonical container image is:
 
-- Registry image: `ghcr.io/backblaze-labs/b2-mcp`
+- Registry image: `ghcr.io/backblaze/b2-mcp`
 - Immutable version tag: package version without the leading `v` (for example,
   `0.1.0`)
 - Immutable compatibility tag: release tag (for example, `v0.1.0`)

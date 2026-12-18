@@ -30,7 +30,7 @@ Pull a versioned image by digest and follow the canonical source for build/run
 steps in `deploy/customer-hosted/README.md`:
 
 ```bash
-B2_MCP_IMAGE=ghcr.io/backblaze-labs/b2-mcp@sha256:DIGEST_FROM_RELEASE
+B2_MCP_IMAGE=ghcr.io/backblaze/b2-mcp@sha256:DIGEST_FROM_RELEASE
 docker pull "$B2_MCP_IMAGE"
 ```
 

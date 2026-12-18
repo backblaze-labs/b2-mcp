@@ -62,7 +62,7 @@ function withFixture(run: (fixtureRoot: string) => void): void {
         {
           name: "@backblaze-labs/b2-mcp",
           version: "0.1.0",
-          mcpName: "io.github.backblaze-labs/b2-mcp",
+          mcpName: "io.github.Backblaze/b2-mcp",
           license: "MIT",
           repository: {
             type: "git",
@@ -99,7 +99,7 @@ function withFixture(run: (fixtureRoot: string) => void): void {
       JSON.stringify(
         {
           $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-          name: "io.github.backblaze-labs/b2-mcp",
+          name: "io.github.Backblaze/b2-mcp",
           title: "Backblaze B2 MCP Server",
           description:
             "Official Backblaze B2 MCP server for buckets, files, keys, Object Lock, and S3 storage.",
@@ -350,7 +350,7 @@ describe("release scripts", () => {
       const mcpb = JSON.parse(readFileSync(join(fixtureRoot, "mcpb", "manifest.json"), "utf8"));
       expect(result.status).toBe(0);
       expect(result.stdout).toContain(
-        "server-json-version: updated io.github.backblaze-labs/b2-mcp@0.2.0",
+        "server-json-version: updated io.github.Backblaze/b2-mcp@0.2.0",
       );
       expect(result.stdout).toContain("lhm-plugin-version: updated backblaze-labs-b2-mcp@0.2.0");
       expect(result.stdout).toContain("mcpb-manifest-version: updated b2-mcp@0.2.0");
@@ -382,7 +382,7 @@ describe("release scripts", () => {
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(
-      `mcp-registry-manifest: verified io.github.backblaze-labs/b2-mcp@${packageJson.version}`,
+      `mcp-registry-manifest: verified io.github.Backblaze/b2-mcp@${packageJson.version}`,
     );
   });
 

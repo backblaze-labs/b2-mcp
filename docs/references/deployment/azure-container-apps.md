@@ -40,7 +40,7 @@ configuration.
 
 ## Deployment
 
-Deploy `ghcr.io/backblaze-labs/b2-mcp@sha256:DIGEST_FROM_RELEASE` with target
+Deploy `ghcr.io/backblaze/b2-mcp@sha256:DIGEST_FROM_RELEASE` with target
 port `3000`, managed ingress, non-secret environment variables, and secret
 references for B2 credentials. Prefer infrastructure as code for production so
 revisions, probes, and scale rules are reviewable.

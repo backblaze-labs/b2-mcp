@@ -11,9 +11,9 @@ work in [#297](https://github.com/Backblaze/b2-mcp/issues/297) /
 | Field | Value |
 | --- | --- |
 | Repo | `https://github.com/Backblaze/b2-mcp` |
-| Registry name | `io.github.backblaze-labs/b2-mcp` |
+| Registry name | `io.github.Backblaze/b2-mcp` |
 | npm | `@backblaze-labs/b2-mcp` |
-| Container | `ghcr.io/backblaze-labs/b2-mcp` |
+| Container | `ghcr.io/backblaze/b2-mcp` |
 | Display name | **Backblaze B2 MCP Server** (never bare "B2 MCP") |
 | Description | *Official Backblaze B2 MCP server for buckets, files, keys, Object Lock, and S3 storage.* |
 | Privacy policy | `https://backblaze-labs.github.io/b2-mcp/privacy/` |

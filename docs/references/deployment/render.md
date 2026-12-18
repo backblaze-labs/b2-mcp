@@ -40,7 +40,7 @@ Store secrets in Render environment variables marked secret. Set
 ## Deployment
 
 Use a Web Service with the Docker image
-`ghcr.io/backblaze-labs/b2-mcp@sha256:DIGEST_FROM_RELEASE` where the account
+`ghcr.io/backblaze/b2-mcp@sha256:DIGEST_FROM_RELEASE` where the account
 supports prebuilt images, or deploy from the release Dockerfile. Disable
 untrusted preview environments that would inherit production B2 credentials.
 

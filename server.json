@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.backblaze-labs/b2-mcp",
+  "name": "io.github.Backblaze/b2-mcp",
   "title": "Backblaze B2 MCP Server",
   "description": "Official Backblaze B2 MCP server for buckets, files, keys, Object Lock, and S3 storage.",
   "websiteUrl": "https://github.com/Backblaze/b2-mcp#readme",
