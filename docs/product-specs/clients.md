@@ -40,7 +40,7 @@ Everything else is handled by `npx`, which downloads and runs the published `@ba
 `npx` needs no local build. Only contributors, and offline or version-pinned installs, need a source checkout. Clone, install, and build once, then point your client at `node /ABSOLUTE/PATH/TO/b2-mcp/dist/index.js` (or the installed `b2-mcp` binary) as shown in each block below:
 
 ```bash
-git clone https://github.com/backblaze-labs/b2-mcp.git b2-mcp
+git clone https://github.com/Backblaze/b2-mcp.git b2-mcp
 cd b2-mcp
 corepack enable pnpm
 corepack prepare 'pnpm@11.20.0+sha256.34e198cb1e43237517ecedfd31f9ae26a6c0a3e5366ce58a2d05f4b21fb5f19a' --activate

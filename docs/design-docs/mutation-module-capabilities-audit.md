@@ -1,6 +1,6 @@
 # Tool capability survivor contract audit
 
-Date: 2026-11-23. Follow-up to [#397](https://github.com/backblaze-labs/b2-mcp/issues/397) (mutation testing).
+Date: 2026-11-23. Follow-up to [#397](https://github.com/Backblaze/b2-mcp/issues/397) (mutation testing).
 
 ## Decision
 

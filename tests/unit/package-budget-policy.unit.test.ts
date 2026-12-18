@@ -108,7 +108,7 @@ function writeFixture(
       {
         issue: {
           number: 75,
-          url: "https://github.com/backblaze-labs/b2-mcp/issues/75",
+          url: "https://github.com/Backblaze/b2-mcp/issues/75",
           planningId: "P1-RUNTIME-02",
         },
         limits: {

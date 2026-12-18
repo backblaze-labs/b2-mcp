@@ -9,7 +9,7 @@ slug: b2-mcp
 updated: "2026-10-07"
 
 canonical:
-  repo: https://github.com/backblaze-labs/b2-mcp
+  repo: https://github.com/Backblaze/b2-mcp
   package: "@backblaze-labs/b2-mcp"
   registry_name: io.github.backblaze-labs/b2-mcp
   container: ghcr.io/backblaze-labs/b2-mcp

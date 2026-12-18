@@ -1,6 +1,6 @@
 # Six-module survivor sweep
 
-Date: 2026-11-23. Follow-up to [#397](https://github.com/backblaze-labs/b2-mcp/issues/397) (mutation testing).
+Date: 2026-11-23. Follow-up to [#397](https://github.com/Backblaze/b2-mcp/issues/397) (mutation testing).
 
 One dedicated subagent reviewed each of the six mutation modules, in overlapping
 waves of three workers. Each owned an isolated checkout based on cumulative
@@ -79,12 +79,12 @@ performance thresholds, which were unchanged.
 
 ## Audit links and evidence
 
-- [Auth](https://github.com/backblaze-labs/b2-mcp/blob/b51c6d58b0a961105ccde45588588ad4eb4e69df/docs/design-docs/mutation-auth-module-sweep.md)
-- [Secret sanitizer](https://github.com/backblaze-labs/b2-mcp/blob/84a21ab46009d441d4fa0d110f3dedfa92e564aa/docs/design-docs/mutation-sanitizer-module-sweep.md)
-- [Destructive elicitation](https://github.com/backblaze-labs/b2-mcp/blob/14fc485b09f9df55e08edb12ed1b0fc85e8d6b4c/docs/design-docs/mutation-module-elicitation-audit.md)
-- [Credentials](https://github.com/backblaze-labs/b2-mcp/blob/ed62d3354718d4bee9b5f600794fce3efefe63cc/docs/design-docs/mutation-module-credentials-audit.md)
-- [Tool capabilities](https://github.com/backblaze-labs/b2-mcp/blob/eddfbb73398c393badb9cba7f790587f8895534d/docs/design-docs/mutation-module-capabilities-audit.md)
-- [Destructive gate](https://github.com/backblaze-labs/b2-mcp/blob/5303a16a2fb5cd1e421c3facf50d2aab885ad5aa/docs/design-docs/mutation-module-destructive-gate-audit.md)
+- [Auth](https://github.com/Backblaze/b2-mcp/blob/b51c6d58b0a961105ccde45588588ad4eb4e69df/docs/design-docs/mutation-auth-module-sweep.md)
+- [Secret sanitizer](https://github.com/Backblaze/b2-mcp/blob/84a21ab46009d441d4fa0d110f3dedfa92e564aa/docs/design-docs/mutation-sanitizer-module-sweep.md)
+- [Destructive elicitation](https://github.com/Backblaze/b2-mcp/blob/14fc485b09f9df55e08edb12ed1b0fc85e8d6b4c/docs/design-docs/mutation-module-elicitation-audit.md)
+- [Credentials](https://github.com/Backblaze/b2-mcp/blob/ed62d3354718d4bee9b5f600794fce3efefe63cc/docs/design-docs/mutation-module-credentials-audit.md)
+- [Tool capabilities](https://github.com/Backblaze/b2-mcp/blob/eddfbb73398c393badb9cba7f790587f8895534d/docs/design-docs/mutation-module-capabilities-audit.md)
+- [Destructive gate](https://github.com/Backblaze/b2-mcp/blob/5303a16a2fb5cd1e421c3facf50d2aab885ad5aa/docs/design-docs/mutation-module-destructive-gate-audit.md)
 
 Ignored `reports/mutation/` retains six handoffs, exact source hashes, native
 reports, matched/changed mutation identities, red/green logs, source/build size

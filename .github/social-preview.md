@@ -36,7 +36,7 @@ The SVG uses `<foreignObject>` with embedded fonts, so render it with a
 5. Verify the live repository reports `usesCustomOpenGraphImage: true`:
 
 ```bash
-gh repo view backblaze-labs/b2-mcp \
+gh repo view Backblaze/b2-mcp \
   --json usesCustomOpenGraphImage,openGraphImageUrl
 ```
 

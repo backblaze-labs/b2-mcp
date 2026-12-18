@@ -66,10 +66,10 @@ function withFixture(run: (fixtureRoot: string) => void): void {
           license: "MIT",
           repository: {
             type: "git",
-            url: "git+https://github.com/backblaze-labs/b2-mcp.git",
+            url: "git+https://github.com/Backblaze/b2-mcp.git",
           },
-          bugs: { url: "https://github.com/backblaze-labs/b2-mcp/issues" },
-          homepage: "https://github.com/backblaze-labs/b2-mcp#readme",
+          bugs: { url: "https://github.com/Backblaze/b2-mcp/issues" },
+          homepage: "https://github.com/Backblaze/b2-mcp#readme",
           engines: { node: "^22.22.2 || ^24 || ^26" },
           bin: { "b2-mcp": "dist/index.js", "b2-mcp-server": "dist/index.js" },
           files: [
@@ -103,9 +103,9 @@ function withFixture(run: (fixtureRoot: string) => void): void {
           title: "Backblaze B2 MCP Server",
           description:
             "Official Backblaze B2 MCP server for buckets, files, keys, Object Lock, and S3 storage.",
-          websiteUrl: "https://github.com/backblaze-labs/b2-mcp#readme",
+          websiteUrl: "https://github.com/Backblaze/b2-mcp#readme",
           repository: {
-            url: "https://github.com/backblaze-labs/b2-mcp",
+            url: "https://github.com/Backblaze/b2-mcp",
             source: "github",
             id: "1241092911",
           },
@@ -318,7 +318,7 @@ describe("release scripts", () => {
           "",
           "## [0.1.1] - 2026-01-02",
           "",
-          "[0.1.1]: https://github.com/backblaze-labs/b2-mcp/compare/v0.1.0...v0.1.1",
+          "[0.1.1]: https://github.com/Backblaze/b2-mcp/compare/v0.1.0...v0.1.1",
           "",
         ].join("\n"),
       );
@@ -581,7 +581,7 @@ describe("release scripts", () => {
       name: "non-canonical repository URLs",
       message: "server.json repository URL is not canonical",
       mutate: (manifest: Record<string, any>) => {
-        manifest.repository.url = "https://example.com/backblaze-labs/b2-mcp";
+        manifest.repository.url = "https://example.com/Backblaze/b2-mcp";
       },
     },
     {

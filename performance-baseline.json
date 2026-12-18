@@ -3,7 +3,7 @@
   "mode": "advisory",
   "issue": {
     "number": 199,
-    "url": "https://github.com/backblaze-labs/b2-mcp/issues/199",
+    "url": "https://github.com/Backblaze/b2-mcp/issues/199",
     "title": "[b2-mcp] Establish an advisory local performance regression baseline",
     "priority": "P2"
   },

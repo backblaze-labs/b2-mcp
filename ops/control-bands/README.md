@@ -29,5 +29,5 @@ ships, add an eval to `evals/agent/`.
 Run locally:
 
 ```bash
-GITHUB_REPOSITORY=backblaze-labs/b2-mcp GITHUB_TOKEN="$(gh auth token)" node ops/control-bands/readings.mjs | node ops/control-bands/detect.mjs
+GITHUB_REPOSITORY=Backblaze/b2-mcp GITHUB_TOKEN="$(gh auth token)" node ops/control-bands/readings.mjs | node ops/control-bands/detect.mjs
 ```

@@ -5,7 +5,7 @@ import { HtmlRenderer, Parser } from "commonmark";
 // blob URL. The differential oracle normalizes that rewrite away so the
 // constrained output can be compared for semantic equivalence against the
 // reference CommonMark parser, which leaves relative destinations untouched.
-const REPO_BLOB_URL = "https://github.com/backblaze-labs/b2-mcp/blob/main/";
+const REPO_BLOB_URL = "https://github.com/Backblaze/b2-mcp/blob/main/";
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

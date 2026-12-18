@@ -77,7 +77,7 @@
     "IndexSignature"
   ],
   "navigationLinks": {
-    "GitHub": "https://github.com/backblaze-labs/b2-mcp",
+    "GitHub": "https://github.com/Backblaze/b2-mcp",
     "Backblaze": "https://www.backblaze.com/"
   },
   "treatWarningsAsErrors": true,

@@ -267,7 +267,7 @@ describe("SDK adoption contract", () => {
 
   it("links the remaining upstream SDK gap and the #49 release gate", () => {
     expect(contract).toContain("backblaze-labs/b2-sdk-typescript/issues/154");
-    expect(contract).toContain("github.com/backblaze-labs/b2-mcp/issues/49");
+    expect(contract).toContain("github.com/Backblaze/b2-mcp/issues/49");
     expect(contract).toContain("intentionally pre-provisioned in runtime dependencies");
   });
 });

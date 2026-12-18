@@ -1,7 +1,7 @@
 {
   "contractVersion": 1,
   "issue": 49,
-  "issueUrl": "https://github.com/backblaze-labs/b2-mcp/issues/49",
+  "issueUrl": "https://github.com/Backblaze/b2-mcp/issues/49",
   "mcpRevision": "2026-07-28",
   "approvedCacheHint": {
     "ttlMs": 30000,
@@ -590,7 +590,7 @@
     }
   },
   "promptIssue": 166,
-  "promptIssueUrl": "https://github.com/backblaze-labs/b2-mcp/issues/166",
+  "promptIssueUrl": "https://github.com/Backblaze/b2-mcp/issues/166",
   "promptProfiles": {
     "full": {
       "description": "Complete guided-workflow prompt surface: every B2 workflow launcher is advertised, including the write- and admin-capable prompts, for contract review and regression detection.",

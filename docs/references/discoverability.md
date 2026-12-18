@@ -2,15 +2,15 @@
 
 How the official Backblaze B2 MCP server is listed across MCP registries and
 directories, and how to keep those listings current on each release. Tracks the
-work in [#297](https://github.com/backblaze-labs/b2-mcp/issues/297) /
-[#300](https://github.com/backblaze-labs/b2-mcp/issues/300) /
-[#301](https://github.com/backblaze-labs/b2-mcp/issues/301).
+work in [#297](https://github.com/Backblaze/b2-mcp/issues/297) /
+[#300](https://github.com/Backblaze/b2-mcp/issues/300) /
+[#301](https://github.com/Backblaze/b2-mcp/issues/301).
 
 ## Canonical identity (use everywhere)
 
 | Field | Value |
 | --- | --- |
-| Repo | `https://github.com/backblaze-labs/b2-mcp` |
+| Repo | `https://github.com/Backblaze/b2-mcp` |
 | Registry name | `io.github.backblaze-labs/b2-mcp` |
 | npm | `@backblaze-labs/b2-mcp` |
 | Container | `ghcr.io/backblaze-labs/b2-mcp` |
@@ -30,7 +30,7 @@ directories de-duplicate community forks under the official entry.
 | `smithery.yaml` | Smithery (deferred) | stdio one-click config; credential fields masked as `password`. Retained but not on the roadmap — see [Smithery (deferred)](#smithery-deferred). |
 | `glama.json` | Glama | `maintainers` list gates the org claim. Read from the default branch. |
 | `lhm.plugin.json` | LobeHub | Owner declaration used by `lhm plugin update`; regenerate on release. |
-| `mcpb/manifest.json` | Claude Connectors Directory / GitHub Release | MCPB 0.3 manifest with `privacy_policies`; packed to a reproducible `.mcpb` bundle (`pnpm run build:mcpb`), attached to every GitHub Release (checksummed in `SHA256SUMS`). Consumed by the Claude Connectors Directory submission ([#385](https://github.com/backblaze-labs/b2-mcp/issues/385)). |
+| `mcpb/manifest.json` | Claude Connectors Directory / GitHub Release | MCPB 0.3 manifest with `privacy_policies`; packed to a reproducible `.mcpb` bundle (`pnpm run build:mcpb`), attached to every GitHub Release (checksummed in `SHA256SUMS`). Consumed by the Claude Connectors Directory submission ([#385](https://github.com/Backblaze/b2-mcp/issues/385)). |
 
 The canonical registry description lives in
 `scripts/lib/mcp-registry-manifest.mjs` (`mcpRegistryDescription`) and is
@@ -69,7 +69,7 @@ the discovery-mode behavior.
    "Score" tab, click **Login with GitHub to claim** and authorize with the
    maintainer account. Then merge community forks into the official entry.
 2. **Release** (containerized build → security scan → one-click deploy → A
-   grade): on `https://glama.ai/mcp/servers/backblaze-labs/b2-mcp/admin/dockerfile`,
+   grade): on `https://glama.ai/mcp/servers/Backblaze/b2-mcp/admin/dockerfile`,
    point Glama at the repo `Dockerfile`, use the plain image command
    `node dist/index.js` (the image sets `B2_MCP_TRANSPORT=http` and
    `PORT=3000`), and set the health check to `/health`. If Glama requires an
@@ -140,12 +140,12 @@ Never read or print `~/.lobehub-market/` credential files.
 
 Aggregators that ingest the Official MCP Registry pick the server up
 automatically; the rest need a submission or claim. Full status lives in
-[#300](https://github.com/backblaze-labs/b2-mcp/issues/300).
+[#300](https://github.com/Backblaze/b2-mcp/issues/300).
 
 - Privacy URL — use `https://backblaze-labs.github.io/b2-mcp/privacy/` for
-  Claude Connectors ([#358](https://github.com/backblaze-labs/b2-mcp/issues/358))
+  Claude Connectors ([#358](https://github.com/Backblaze/b2-mcp/issues/358))
   and the OpenAI directory
-  ([#359](https://github.com/backblaze-labs/b2-mcp/issues/359)); both require a
+  ([#359](https://github.com/Backblaze/b2-mcp/issues/359)); both require a
   publicly reachable privacy-policy URL.
 - Official MCP Registry — published (`server.json` + `publish.yml`).
 - mcp.so — submitted (`mcp.so/servers/backblaze-b2-mcp-server`).
@@ -174,7 +174,7 @@ automatically; the rest need a submission or claim. Full status lives in
 
 The `.mcpb` desktop-extension bundle is the local-stdio artifact directories
 consume — primarily the Claude Connectors Directory submission
-([#385](https://github.com/backblaze-labs/b2-mcp/issues/385)). It is built and
+([#385](https://github.com/Backblaze/b2-mcp/issues/385)). It is built and
 attached to every GitHub Release automatically.
 
 `Publish Package` builds `dist-mcpb/b2-mcp.mcpb` (`pnpm run build:mcpb`), records
@@ -205,7 +205,7 @@ fit today:
 - The **URL** tab expects a remote server hosted at a public HTTPS endpoint
   (Streamable HTTP + OAuth). b2-mcp intentionally has no hosted, multi-tenant
   endpoint — it runs locally per user with the user's own B2 keys — so this tab
-  does not apply (same reason [#359](https://github.com/backblaze-labs/b2-mcp/issues/359)
+  does not apply (same reason [#359](https://github.com/Backblaze/b2-mcp/issues/359)
   was closed).
 - The **Local (MCPB Bundle)** tab could accept `dist-mcpb/b2-mcp.mcpb`, but that
   overlaps the Claude Connectors Directory path we already prioritize, so it is
@@ -223,7 +223,7 @@ release-scripts contract) so a future submission needs no rebuild.
 2. `Publish Package` builds `b2-mcp.mcpb`, checksums it into `SHA256SUMS`, and
    attaches it to the GitHub Release automatically (no local `pnpm run build:mcpb`
    required). That release asset is what the Claude Connectors Directory
-   submission ([#385](https://github.com/backblaze-labs/b2-mcp/issues/385)) consumes.
+   submission ([#385](https://github.com/Backblaze/b2-mcp/issues/385)) consumes.
 3. Regenerate `lhm.plugin.json` and `lhm plugin update`.
 4. Cut a new Glama release (rerun the Dockerfile deploy → Make Release).
 5. Confirm the registry badge shows the new version.

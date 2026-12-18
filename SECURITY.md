@@ -21,7 +21,7 @@ Per the release process, a security fix ships as its own release and is never co
 
 Instead, report it privately via GitHub Security Advisories:
 
-1. Go to the [Security tab](https://github.com/backblaze-labs/b2-mcp/security/advisories/new) of this repository
+1. Go to the [Security tab](https://github.com/Backblaze/b2-mcp/security/advisories/new) of this repository
 2. Click **Report a vulnerability**
 3. Provide a clear description, reproduction steps, and impact assessment
 

@@ -11,11 +11,11 @@ export const CONTRACT_VERSION = 1;
 /** Issue that originally introduced the frozen tool contract. */
 export const TOOL_CONTRACT_ISSUE = 49;
 /** GitHub issue URL for the tool contract baseline. */
-export const TOOL_CONTRACT_ISSUE_URL = "https://github.com/backblaze-labs/b2-mcp/issues/49";
+export const TOOL_CONTRACT_ISSUE_URL = "https://github.com/Backblaze/b2-mcp/issues/49";
 /** Issue that introduced the generated MCP prompt contract. */
 export const PROMPT_CONTRACT_ISSUE = 166;
 /** GitHub issue URL for the generated MCP prompt contract. */
-export const PROMPT_CONTRACT_ISSUE_URL = "https://github.com/backblaze-labs/b2-mcp/issues/166";
+export const PROMPT_CONTRACT_ISSUE_URL = "https://github.com/Backblaze/b2-mcp/issues/166";
 /** Preferred modern MCP protocol revision captured by contract fixtures. */
 export const MCP_REVISION = "2026-07-28";
 /** Legacy MCP protocol revision retained for compatibility fixtures. */

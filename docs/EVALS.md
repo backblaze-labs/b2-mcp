@@ -5,8 +5,8 @@ Owner: Sophie / Quality Keeper (QK) (`@sophiecarreras`). Implementation owner: G
 
 Status: active. This runbook covers the deterministic eval harness, the opt-in
 LLM-backed provider evals, and the provider pass-rate plus transport-parity
-coverage added for issues [#251](https://github.com/backblaze-labs/b2-mcp/issues/251)
-and [#270](https://github.com/backblaze-labs/b2-mcp/issues/270).
+coverage added for issues [#251](https://github.com/Backblaze/b2-mcp/issues/251)
+and [#270](https://github.com/Backblaze/b2-mcp/issues/270).
 
 ## What The Suite Covers
 
@@ -168,7 +168,7 @@ so `ANTHROPIC_API_KEY` must be configured as an **environment secret** scoped to
 repository secret. Any repository-level `ANTHROPIC_API_KEY` copy must be
 removed: it stays resolvable to jobs outside `llm-evals` and keeps the key
 broadly scoped, defeating the gate. The guard job checks that the repository is
-`backblaze-labs/b2-mcp`, the ref is `refs/heads/main`, and the
+`Backblaze/b2-mcp`, the ref is `refs/heads/main`, and the
 `ANTHROPIC_API_KEY` environment secret is present. Because scheduled and manual
 CI evals are canonical-main only, a missing `ANTHROPIC_API_KEY` is treated as
 repository misconfiguration: the guard emits a GitHub Actions error and fails

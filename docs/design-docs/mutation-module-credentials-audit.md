@@ -1,7 +1,7 @@
 # Credentials module survivor audit
 
 Date: 2026-11-23. Follow-up to
-[#397](https://github.com/backblaze-labs/b2-mcp/issues/397) (mutation testing).
+[#397](https://github.com/Backblaze/b2-mcp/issues/397) (mutation testing).
 
 ## Decision and scope
 
@@ -44,7 +44,7 @@ or externally changed private caches.
 
 ## Performance and verification limits
 
-The [prior performance audit](https://github.com/backblaze-labs/b2-mcp/blob/7b037410dc8ec0e478f422faedafa2af465e3102/docs/design-docs/mutation-performance-contract-followup.md)
+The [prior performance audit](https://github.com/Backblaze/b2-mcp/blob/7b037410dc8ec0e478f422faedafa2af465e3102/docs/design-docs/mutation-performance-contract-followup.md)
 measured principal-map recomputation through public resolution. It established
 extra work but no accepted map-size workload or latency objective from which to
 derive a reliable gate. This pass preserves the existing optimization and adds

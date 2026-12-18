@@ -16,7 +16,7 @@ ARG B2_MCP_VERSION
 
 LABEL org.opencontainers.image.title="Backblaze B2 MCP Server"
 LABEL org.opencontainers.image.description="Customer-hosted Backblaze B2 MCP reference runtime"
-LABEL org.opencontainers.image.source="https://github.com/backblaze-labs/b2-mcp"
+LABEL org.opencontainers.image.source="https://github.com/Backblaze/b2-mcp"
 
 ENV NODE_ENV=production
 ENV PORT=3000

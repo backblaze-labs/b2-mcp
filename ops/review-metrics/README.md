@@ -19,5 +19,5 @@ It fails instead of undercounting when a PR has more than 100 reviews.
 weekly and on dispatch. Run locally:
 
 ```bash
-GITHUB_REPOSITORY=backblaze-labs/b2-mcp GITHUB_TOKEN="$(gh auth token)" DAYS=30 node ops/review-metrics/metrics.mjs
+GITHUB_REPOSITORY=Backblaze/b2-mcp GITHUB_TOKEN="$(gh auth token)" DAYS=30 node ops/review-metrics/metrics.mjs
 ```
