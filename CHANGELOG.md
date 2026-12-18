@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Pending notes are maintained as [Changie fragments](https://github.com/backblaze-labs/b2-mcp/tree/main/.changes/unreleased).
 See [CONTRIBUTING.md](https://github.com/backblaze-labs/b2-mcp/blob/main/CONTRIBUTING.md#changelog-entries) to add an entry.
 
+## [0.2.4] - 2026-12-18
+
+### Changed
+
+- Apply consistent default response headers across the HTTP transports.
+- Point repository links, the MCP Registry name, and container image references at the Backblaze organization (#671).
+
+[0.2.4]: https://github.com/Backblaze/b2-mcp/compare/v0.2.3...v0.2.4
+
 ## [0.2.3] - 2026-11-27
 
 ### Added
