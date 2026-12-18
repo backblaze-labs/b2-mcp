@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   guard:
-    if: github.repository == 'backblaze-labs/b2-mcp'
+    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
     runs-on: ubuntu-latest
     environment: llm-evals
     timeout-minutes: 5

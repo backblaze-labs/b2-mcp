@@ -40,7 +40,7 @@ concurrency:
 
 jobs:
   guard:
-    if: github.repository == 'backblaze-labs/b2-mcp'
+    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
     runs-on: ubuntu-latest
     # Gate ANTHROPIC_API_KEY behind a dedicated environment so branch and
     # secret-scoping protection rules govern the provider secret (zizmor

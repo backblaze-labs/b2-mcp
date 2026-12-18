@@ -27,7 +27,7 @@ concurrency:
 jobs:
   mutation:
     name: Stryker mutation score / ${{ matrix.profile }}
-    if: github.repository == 'backblaze-labs/b2-mcp'
+    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
     runs-on: ubuntu-latest
     # Generous headroom: Stryker runs the suite under Babel instrumentation from
     # the isolated tools/mutation toolchain, which is slower than a plain unit

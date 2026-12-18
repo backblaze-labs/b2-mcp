@@ -172,7 +172,9 @@ describe("live secret workflow policy", () => {
       expectYamlList(text, "node-version", runtimePolicy.liveNodeMatrix);
       expectYamlScalar(text, "max-parallel", "1");
       expect(text).toMatch(/^\s{2}guard:\s*$/m);
-      expect(text).toMatch(/if: github\.repository == 'backblaze-labs\/b2-mcp'/);
+      expect(text).toContain(
+        "if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')",
+      );
       expect(text).toMatch(/^\s{2}schedule:\s*$/m);
       if (path.endsWith("contract.yml")) {
         expect(text).not.toMatch(/^\s{2}push:\s*$/m);
