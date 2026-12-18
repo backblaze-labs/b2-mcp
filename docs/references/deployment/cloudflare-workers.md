@@ -218,9 +218,9 @@ Use the shared security contract first:
 
 ## Verification Record
 
-- Last verified: 2026-12-01
-- Repository baseline commit: `6dfe339`
-- Package version: `0.2.3`
+- Last verified: 2026-12-18
+- Repository baseline commit: `0c4dab48217fd7a8635a79591adde29dd218f86d`
+- Package version: `0.2.4`
 - MCP revision: 2026-07-28
 - Runtime: Worker isolate, `nodejs_compat`, compatibility date `2026-08-14`
 - Documentation owner: Gonza
