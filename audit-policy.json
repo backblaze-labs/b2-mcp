@@ -26,8 +26,8 @@
         "version": "2.1.2",
         "dependencyRange": "3.25.76"
       },
-      "expires": "2026-12-22",
-      "reason": "GHSA-mrhx-c7xc-m3w5 (#524): re-checked 2026-12-01, still no patched zod 3.x (latest 3.25.76); dev-only via @anthropic-ai/mcpb / vercel; forcing zod 4 would cross a major in third-party tooling. Covers only Zod 3.25.76 and 3.22.4 at the exact listed paths. Production and all Zod 4 paths use patched 4.6.7. Re-check upstream before expiry."
+      "expires": "2027-01-08",
+      "reason": "GHSA-mrhx-c7xc-m3w5 (#524): re-checked 2026-12-18, still no patched zod 3.x (latest 3.25.76); dev-only via @anthropic-ai/mcpb / vercel; forcing zod 4 would cross a major in third-party tooling. Covers only Zod 3.25.76 and 3.22.4 at the exact listed paths. Production and all Zod 4 paths use patched 4.6.7. Re-check upstream before expiry."
     },
     {
       "name": "minimatch",
@@ -95,8 +95,8 @@
         "version": "0.28.20",
         "dependencyRange": "10.2.6"
       },
-      "expires": "2026-12-22",
-      "reason": "GHSA-g3hv-75wg-m249: re-checked 2026-12-01; latest TypeDoc 0.28.20 still declares minimatch ^10.2.5 and latest @vercel/python-analysis 0.16.0 still declares 10.1.1. A minimatch 11 override breaks TypeDoc at runtime (mini.matchOne), confirmed by the full local CI docs gate. Exact dev-only lint/docs/Vercel analyzer paths only; production is unaffected. Re-check upstream before expiry."
+      "expires": "2027-01-08",
+      "reason": "GHSA-g3hv-75wg-m249: re-checked 2026-12-18; latest TypeDoc 0.28.20 still declares minimatch ^10.2.5 and latest @vercel/python-analysis 0.16.0 still declares 10.1.1. A minimatch 11 override breaks TypeDoc at runtime (mini.matchOne), confirmed by the full local CI docs gate. Exact dev-only lint/docs/Vercel analyzer paths only; production is unaffected. Re-check upstream before expiry."
     },
     {
       "name": "minimatch",
@@ -164,7 +164,7 @@
         "version": "0.28.20",
         "dependencyRange": "10.2.6"
       },
-      "expires": "2026-12-22",
+      "expires": "2027-01-08",
       "reason": "GHSA (minimatch.escape() output mismatch, 1251034): sibling of 1244623 on the same dev-only minimatch 10.x paths. Patched in minimatch 11.0.8, but latest TypeDoc 0.28.20 requires minimatch ^10.2.5 and calls mini.matchOne (removed in 11); a minimatch 11 override breaks the docs build, confirmed by the local CI docs gate. Dev-only lint/docs/Vercel analyzer paths; production unaffected (pnpm why --prod minimatch finds no path). Re-check upstream before expiry."
     }
   ]
