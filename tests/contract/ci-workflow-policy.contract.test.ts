@@ -482,10 +482,22 @@ describe("CI workflow policy", () => {
     };
     const ownerGuard =
       "if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')";
+    const expectedGuards: Record<string, string> = {
+      "control-bands:detect": `${ownerGuard} && github.ref == 'refs/heads/main'`,
+      "review-metrics:metrics": `${ownerGuard} && github.ref == 'refs/heads/main'`,
+      "publish:prepare": `${ownerGuard} && github.event.workflow_run.conclusion == 'success'`,
+    };
     for (const [workflow, names] of Object.entries(jobs)) {
       const text = readFileSync(join(root, `.github/workflows/${workflow}.yml`), "utf8");
       for (const name of names) {
-        expect(workflowJobBlock(text, name), `${workflow}:${name}`).toContain(ownerGuard);
+        const job = workflowJobBlock(text, name) ?? "";
+        const guardLine = job
+          .split("\n")
+          .map((line) => line.trim())
+          .find((line) => line.startsWith("if:"));
+        expect(guardLine, `${workflow}:${name}`).toBe(
+          expectedGuards[`${workflow}:${name}`] ?? ownerGuard,
+        );
       }
     }
   });
