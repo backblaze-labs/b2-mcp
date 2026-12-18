@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const canonicalMcpName = "io.github.backblaze-labs/b2-mcp";
+export const canonicalMcpName = "io.github.Backblaze/b2-mcp";
 export const canonicalPackageName = "@backblaze-labs/b2-mcp";
 export const canonicalPackageRepository = "git+https://github.com/Backblaze/b2-mcp.git";
 export const canonicalRepositoryId = "1241092911";

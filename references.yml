@@ -11,8 +11,8 @@ updated: "2026-10-07"
 canonical:
   repo: https://github.com/Backblaze/b2-mcp
   package: "@backblaze-labs/b2-mcp"
-  registry_name: io.github.backblaze-labs/b2-mcp
-  container: ghcr.io/backblaze-labs/b2-mcp
+  registry_name: io.github.Backblaze/b2-mcp
+  container: ghcr.io/backblaze/b2-mcp
   homepage: https://backblaze-labs.github.io/b2-mcp/
   display_name: Backblaze B2 MCP Server
   backlink_anchor: Backblaze B2 MCP server
@@ -66,7 +66,7 @@ references:
   # --- MCP directories / registries where we are listed ---
   - id: mcp-registry
     title: Official MCP Registry entry
-    url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.backblaze-labs/b2-mcp
+    url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Backblaze/b2-mcp
     type: registry
     source: Official MCP Registry
     official: true

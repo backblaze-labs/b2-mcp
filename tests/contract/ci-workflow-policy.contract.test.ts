@@ -477,7 +477,7 @@ describe("CI workflow policy", () => {
     expect(crossPlatformJob).toContain("pnpm run test:cross-platform");
   });
 
-  it("guards each restricted job for both repository owners", () => {
+  it("guards each restricted job for the current repository owner", () => {
     const jobs: Record<string, string[]> = {
       "agent-evals": ["guard"],
       contract: ["guard"],
@@ -495,8 +495,7 @@ describe("CI workflow policy", () => {
       "review-metrics": ["metrics"],
       smoke: ["guard"],
     };
-    const ownerGuard =
-      "if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')";
+    const ownerGuard = "if: github.repository == 'Backblaze/b2-mcp'";
     const expectedGuards: Record<string, string> = {
       "control-bands:detect": `${ownerGuard} && github.ref == 'refs/heads/main'`,
       "review-metrics:metrics": `${ownerGuard} && github.ref == 'refs/heads/main'`,
@@ -532,9 +531,7 @@ describe("CI workflow policy", () => {
     );
     expect(evals).toContain("cancel-in-progress: false");
 
-    expect(guard).toContain(
-      "if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')",
-    );
+    expect(guard).toContain("if: github.repository == 'Backblaze/b2-mcp'");
     expect(guard).toContain("checkout-sha: ${{ steps.ref.outputs.checkout_sha }}");
     expect(guard).toContain("timeout-minutes: 5");
     expect(guard).toContain("workflow_dispatch|schedule");

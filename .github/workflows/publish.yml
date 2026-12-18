@@ -38,7 +38,7 @@ env:
 
 jobs:
   prepare:
-    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp') && github.event.workflow_run.conclusion == 'success'
+    if: github.repository == 'Backblaze/b2-mcp' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     # This must exceed the ci-green wait below plus verify/build/pack/SBOM time.
     timeout-minutes: 60
@@ -406,7 +406,7 @@ jobs:
   live-contract:
     name: live contract before publish
     needs: prepare
-    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
+    if: github.repository == 'Backblaze/b2-mcp'
     uses: ./.github/workflows/contract.yml
     with:
       checkout-sha: ${{ needs.prepare.outputs.checkout-sha }}
@@ -419,7 +419,7 @@ jobs:
   mcp-registry-preflight:
     name: MCP registry preflight
     needs: prepare
-    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
+    if: github.repository == 'Backblaze/b2-mcp'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Read-only preflight: no checkout, mints no tokens. actions/contents stay
@@ -525,7 +525,7 @@ jobs:
 
   publish:
     needs: [prepare, live-contract, mcp-registry-preflight]
-    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
+    if: github.repository == 'Backblaze/b2-mcp'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # Publish mints an OIDC token for npm provenance; repo + runs stay
@@ -702,7 +702,7 @@ jobs:
 
   container-image:
     needs: [prepare, publish]
-    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
+    if: github.repository == 'Backblaze/b2-mcp'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # Container build/push: write only to GHCR; OIDC for keyless signing.
@@ -784,7 +784,7 @@ jobs:
 
   github-release:
     needs: [prepare, publish, container-image]
-    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')
+    if: github.repository == 'Backblaze/b2-mcp'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # Release job needs contents:write to create the GitHub release + assets;

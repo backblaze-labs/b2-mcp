@@ -39,7 +39,7 @@ credentials, `B2_ALLOWED_HOSTS=mcp.example.com`, `B2_DESTRUCTIVE_POLICY=block`,
 ## Deployment
 
 Use the immutable image
-`ghcr.io/backblaze-labs/b2-mcp@sha256:DIGEST_FROM_RELEASE` or the release
+`ghcr.io/backblaze/b2-mcp@sha256:DIGEST_FROM_RELEASE` or the release
 Dockerfile. Configure `PORT`, `/health`, and the public domain before opening
 traffic.
 

@@ -5,7 +5,7 @@ import { delimiter, join } from "path";
 
 const root = join(__dirname, "../..");
 const publishScriptPath = join(root, "scripts/publish-container-image.mjs");
-const registryImage = "ghcr.io/backblaze-labs/b2-mcp";
+const registryImage = "ghcr.io/backblaze/b2-mcp";
 const signatureRepo = `${registryImage}-signatures`;
 const checkoutSha = "0123456789abcdef0123456789abcdef01234567";
 const publishTag = "v0.1.3";

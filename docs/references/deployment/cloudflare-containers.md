@@ -30,7 +30,7 @@ Keep the container unreachable except through the trusted Worker route.
 Promote an immutable digest from GHCR or your trusted registry:
 
 ```bash
-B2_MCP_IMAGE=ghcr.io/backblaze-labs/b2-mcp@sha256:DIGEST_FROM_RELEASE
+B2_MCP_IMAGE=ghcr.io/backblaze/b2-mcp@sha256:DIGEST_FROM_RELEASE
 ```
 
 Configure the Worker to route only `/mcp`, `/health`, and OAuth metadata to the

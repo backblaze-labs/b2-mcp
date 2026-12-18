@@ -233,7 +233,7 @@ The only repository workflow allowed to publish npm packages is
 - publishes a multi-platform GHCR manifest for `linux/amd64` and `linux/arm64`,
   attaches BuildKit provenance and SBOM attestation manifests, signs the image
   index digest that contains those manifests with cosign keyless signing in the
-  sibling `ghcr.io/backblaze-labs/b2-mcp-signatures` repository, records the
+  sibling `ghcr.io/backblaze/b2-mcp-signatures` repository, records the
   image digest and pinned Node base digest in release metadata, and refuses to
   overwrite an existing version tag whose manifest revision differs from the
   verified checkout SHA;

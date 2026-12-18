@@ -40,7 +40,7 @@ restarts Machines, so treat rotation as a deployment.
 Deploy the pinned image:
 
 ```bash
-fly deploy --image ghcr.io/backblaze-labs/b2-mcp@sha256:DIGEST_FROM_RELEASE
+fly deploy --image ghcr.io/backblaze/b2-mcp@sha256:DIGEST_FROM_RELEASE
 ```
 
 Keep production and staging apps separate with separate B2 keys.

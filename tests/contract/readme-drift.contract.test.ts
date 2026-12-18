@@ -109,7 +109,7 @@ describe("README project badges", () => {
     // Directory badges use the locked server name / repo path, so they activate
     // on release without a second version bump. See docs and the badge block.
     expect(readme).toContain(
-      "registry.modelcontextprotocol.io/v0/servers?search=io.github.backblaze-labs/b2-mcp",
+      "registry.modelcontextprotocol.io/v0/servers?search=io.github.Backblaze/b2-mcp",
     );
     expect(readme).toContain("glama.ai/mcp/servers/@backblaze-labs/b2-mcp");
     // The Glama badge must render the live score image, not just link the base
