@@ -477,6 +477,46 @@ describe("CI workflow policy", () => {
     expect(crossPlatformJob).toContain("pnpm run test:cross-platform");
   });
 
+  it("guards each restricted job for both repository owners", () => {
+    const jobs: Record<string, string[]> = {
+      "agent-evals": ["guard"],
+      contract: ["guard"],
+      "control-bands": ["detect"],
+      evals: ["guard"],
+      mutation: ["mutation"],
+      publish: [
+        "prepare",
+        "live-contract",
+        "mcp-registry-preflight",
+        "publish",
+        "container-image",
+        "github-release",
+      ],
+      "review-metrics": ["metrics"],
+      smoke: ["guard"],
+    };
+    const ownerGuard =
+      "if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')";
+    const expectedGuards: Record<string, string> = {
+      "control-bands:detect": `${ownerGuard} && github.ref == 'refs/heads/main'`,
+      "review-metrics:metrics": `${ownerGuard} && github.ref == 'refs/heads/main'`,
+      "publish:prepare": `${ownerGuard} && github.event.workflow_run.conclusion == 'success'`,
+    };
+    for (const [workflow, names] of Object.entries(jobs)) {
+      const text = readFileSync(join(root, `.github/workflows/${workflow}.yml`), "utf8");
+      for (const name of names) {
+        const job = workflowJobBlock(text, name) ?? "";
+        const guardLine = job
+          .split("\n")
+          .map((line) => line.trim())
+          .find((line) => line.startsWith("if:"));
+        expect(guardLine, `${workflow}:${name}`).toBe(
+          expectedGuards[`${workflow}:${name}`] ?? ownerGuard,
+        );
+      }
+    }
+  });
+
   it("runs provider evals only from trusted scheduled or manual main refs", () => {
     const guard = workflowJobBlock(evals, "guard") ?? "";
     const evalJob = workflowJobBlock(evals, "evals") ?? "";
@@ -492,7 +532,9 @@ describe("CI workflow policy", () => {
     );
     expect(evals).toContain("cancel-in-progress: false");
 
-    expect(guard).toContain("if: github.repository == 'backblaze-labs/b2-mcp'");
+    expect(guard).toContain(
+      "if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp')",
+    );
     expect(guard).toContain("checkout-sha: ${{ steps.ref.outputs.checkout_sha }}");
     expect(guard).toContain("timeout-minutes: 5");
     expect(guard).toContain("workflow_dispatch|schedule");

@@ -21,7 +21,7 @@ jobs:
   detect:
     # Only trusted main code may hold issues: write (and, below, the provider
     # secret); a feature-branch dispatch must not reach this path.
-    if: github.repository == 'backblaze-labs/b2-mcp' && github.ref == 'refs/heads/main'
+    if: (github.repository == 'backblaze-labs/b2-mcp' || github.repository == 'Backblaze/b2-mcp') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
