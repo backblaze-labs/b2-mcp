@@ -135,6 +135,21 @@ describe("CI workflow policy", () => {
     });
   });
 
+  it("falls back to the Actions identity when the QK App token cannot be minted", () => {
+    const report = workflowJobBlock(qualityKeeper, "report") ?? "";
+    const mint = workflowStepBlock(report, "Mint QK reporting token");
+    const publishReport = workflowStepBlock(report, "Publish one advisory report");
+
+    expect(mint).toContain("id: app-token");
+    expect(mint).toMatch(/^\s+continue-on-error: true$/m);
+    expect(publishReport).toContain(
+      "GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}",
+    );
+    expect(publishReport).toContain(
+      "EXPECTED_AUTHOR: ${{ steps.app-token.outputs.app-slug && format('{0}[bot]', steps.app-token.outputs.app-slug) || 'github-actions[bot]' }}",
+    );
+  });
+
   it("exposes stable required check names", () => {
     for (const name of requiredJobNames) {
       expect(ci).toContain(`name: ${name}`);
