@@ -26,6 +26,6 @@ command -v node >/dev/null 2>&1 || { result SKIP 'missing-runtime: no node on PA
 
 # The server reaches the simulator only through the test-only endpoint override, as in run-conformance.
 # The check makes its own sdkharness-conf-* bucket and removes it, so no B2_BUCKET_NAME is used.
-export SDKHARNESS_FIXTURE_HOST=b2-simulator-loopback.backblaze.net
+export SDKHARNESS_FIXTURE_HOST=b2-simulator.localhost
 export SDKHARNESS_REALM="https://$SDKHARNESS_FIXTURE_HOST:$port"
 exec node "$HERE/resilience/$SCENARIO.mjs"
